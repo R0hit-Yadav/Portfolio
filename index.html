@@ -208,7 +208,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;heigh
 
 <style>
 #mods{margin-top:44px}#mods li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6px clamp(32px,6vw,96px);align-items:baseline;border-top:2px solid var(--navy);padding-block:20px;position:relative;isolation:isolate}
-#mods li::before{content:"";position:absolute;inset:-2px calc(var(--gut)*-1) 0;background:var(--deep);z-index:-1;transform:scaleY(0);transform-origin:var(--from,bottom);transition:transform .32s cubic-bezier(.2,.8,.2,1)}#mods li>*{transition:transform .32s cubic-bezier(.2,.8,.2,1),color .2s}@media(hover:hover){#mods li:hover{color:#fff}#mods li:hover::before{transform:scaleY(1)}#mods li:hover b{transform:translateX(22px)}#mods li:hover code{color:#fff}}
+#mods li::before{content:"";position:absolute;inset:-2px calc(var(--gut)*-1) 0;background:var(--deep);z-index:-1;transform:scaleY(0);transform-origin:var(--from,bottom);transition:transform .32s cubic-bezier(.2,.8,.2,1)}#mods li>*{transition:transform .32s cubic-bezier(.2,.8,.2,1),color .2s}@media(hover:hover){#mods li:hover{color:#fff}#mods li:hover::before{transform:scaleY(1)}#mods li:hover b{transform:translateX(22px)}#mods li:hover code{color:#fff}}#mods li.tap,#mods li.tap code{color:#fff}#mods li.tap::before{transform:scaleY(1)}#mods li.tap b{transform:translateX(22px)}
 #mods b{font:700 clamp(20px,2.5vw,33px)/1.2 var(--show);letter-spacing:-.035em}#mods code{color:#2458bd;transition:color .2s;overflow-wrap:anywhere}
 @media(max-width:700px){#mods li{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -316,6 +316,7 @@ const U=k=>gl.getUniformLocation(p,k),ur=U('r'),um=U('m'),ut=U('t');let mx=-9,my
 const size=()=>{const b=cv.parentNode;cv.width=Math.max(2,b.clientWidth*.4|0);cv.height=Math.max(2,b.clientHeight*.4|0);gl.viewport(0,0,cv.width,cv.height);draw(last)};
 const draw=t=>{gl.uniform2f(ur,cv.width,cv.height);gl.uniform2f(um,mx,my);gl.uniform1f(ut,t/1000+40);gl.drawArrays(gl.TRIANGLES,0,3)};
 cv.parentNode.addEventListener('pointermove',e=>{const b=cv.parentNode.getBoundingClientRect();mx=(e.clientX-b.left)/b.height;my=1-(e.clientY-b.top)/b.height});
+cv.parentNode.addEventListener('touchmove',e=>{const b=cv.parentNode.getBoundingClientRect(),f=e.touches[0];mx=(f.clientX-b.left)/b.height;my=1-(f.clientY-b.top)/b.height},{passive:true});
 size();addEventListener('resize',size);
 const io=new IntersectionObserver(([e])=>{on=e.isIntersecting;if(on&&!still)requestAnimationFrame(loop)});
 const loop=t=>{if(!on)return;if(t-last>40){last=t;draw(t)}requestAnimationFrame(loop)};io.observe(cv);
@@ -374,6 +375,7 @@ function field(cv,host,o){
     gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.drawArraysInstanced(gl.TRIANGLES,0,24,nx*NZ)};
   const hit=e=>{const b=host.getBoundingClientRect(),X=((e.clientX-b.left)/b.width*2-1)*tan*asp,Y=(1-(e.clientY-b.top)/b.height*2-shift)*tan,d=[X,F[1]+Up[1]*Y,F[2]+Up[2]*Y];if(d[1]>-.05)return null;const q=-eye[1]/d[1],z=eye[2]+d[2]*q;return z<fz-1.5||z>fz+NZ+1?null:[X*q,z]};
   host.addEventListener('pointermove',e=>{mouse=hit(e)});host.addEventListener('pointerleave',()=>mouse=null);
+  host.addEventListener('touchmove',e=>{mouse=hit(e.touches[0])},{passive:true});for(const k of ['touchend','touchcancel'])host.addEventListener(k,()=>mouse=null);
   host.addEventListener('click',e=>{if(e.target.closest('a,button'))return;const m=hit(e);if(!m)return;const x=Math.round(m[0]+(nx-1)/2),z=Math.round(m[1]-fz);if(x>=0&&x<nx&&z>=0&&z<NZ){chain=chain.filter(c=>c[0]!==x||c[1]!==z);chain.push([x,z]);if(still)frame(0)}});
   const loop=t=>{if(!on)return;if(t-step>900){step=t;grow()}frame(t);requestAnimationFrame(loop)};
   t0=performance.now();build();addEventListener('resize',build);
@@ -432,7 +434,8 @@ $('mint').onclick=()=>{sup+=1000;own+=1000;nums();spin(1);say(`Minted 1,000 ${sy
 $('burn').onclick=()=>{if(own<1000)return say('Not enough in your wallet to burn. Mint some first.');sup-=1000;own-=1000;nums();spin(-1);say(`Burned 1,000 ${sym()}. Supply went down.`)};
 $('air').onclick=()=>{if(own<1000)return say('Not enough in your wallet to airdrop. Mint some first.');own-=1000;nums();say(`Sent 1,000 ${sym()} to 20 wallets, 50 each. Supply stays the same.`);if(still)return;
   for(let i=0;i<20;i++){const b=document.createElement('span');b.className='bit';$('stage').append(b);const a=i/20*6.283,r=240+Math.random()*320;b.animate([{transform:'scale(.4)',opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r*.8}px) scale(1)`,opacity:1,offset:.75},{transform:`translate(${Math.cos(a)*r*1.1}px,${Math.sin(a)*r*.8+90}px) scale(.8)`,opacity:0}],{duration:1500+Math.random()*500,easing:'cubic-bezier(.1,.7,.3,1)'}).onfinish=()=>b.remove()}};
-if(!still)$('sol').addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const b=$('stage').getBoundingClientRect(),turn=Math.round((rot+24)/360)*360;rot=turn+Math.max(-42,Math.min(42,(e.clientX-b.left-b.width/2)/9));rx=Math.max(-26,Math.min(26,-(e.clientY-b.top-b.height/2)/9));if(!coin.style.transition.startsWith('transform 1.1'))coin.style.transition='transform .25s ease-out';pose()});
+const tilt=e=>{const b=$('stage').getBoundingClientRect(),turn=Math.round((rot+24)/360)*360;rot=turn+Math.max(-42,Math.min(42,(e.clientX-b.left-b.width/2)/9));rx=Math.max(-26,Math.min(26,-(e.clientY-b.top-b.height/2)/9));if(!coin.style.transition.startsWith('transform 1.1'))coin.style.transition='transform .25s ease-out';pose()};
+if(!still){$('sol').addEventListener('pointermove',e=>{if(e.pointerType!=='touch')tilt(e)});$('sol').addEventListener('touchmove',e=>tilt(e.touches[0]),{passive:true})}
 coin.addEventListener('transitionend',()=>coin.style.transition='transform .25s ease-out');
 window.__spin=()=>spin(2);paint();nums();
 }
@@ -466,7 +469,7 @@ pick.onclick=e=>{const b=e.target.closest('button');if(b)set(b.textContent)};set
 <canvas id="cur" aria-hidden="true"></canvas>
 <script>
 { // Motion. Every animation is skipped for people who ask for reduced motion, and nothing is hidden without script.
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches,touch=!fine&&matchMedia('(any-pointer:coarse)').matches;
 const $=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],out='cubic-bezier(.16,1,.3,1)',back='cubic-bezier(.3,1.6,.5,1)';
 if(!still){
 const words=el=>{const t=el.textContent.trim().split(/\s+/);el.replaceChildren(...t.flatMap((w,i)=>{const s=document.createElement('span');s.className='wd';s.textContent=w;return i?[' ',s]:[s]}));return [...el.children]};
@@ -525,7 +528,7 @@ addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(()=>{bu
 (function sway(){lean*=.9;row.style.transform=Math.abs(lean)>.05?`skewX(${Math.max(-16,Math.min(16,-lean))}deg)`:'';setTimeout(()=>requestAnimationFrame(sway),Math.abs(lean)>.05?0:120)})();
 
 // Pointer: a cube on a chain that changes its behaviour in each section
-if(fine){
+if(fine||touch){
 const cv=$('#cur'),g=cv.getContext('2d'),root=document.documentElement;let W,H,dpr;const fit=()=>{dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr};fit();addEventListener('resize',fit);
 const m={x:-99,y:-99,vx:0,vy:0,on:false,down:0},R={a:.62,b:.78,va:0,vb:0},rope=Array.from({length:7},()=>({x:-99,y:-99}));let size=13,idle=0,sec=null,mode='chain',hot=null,text=false,box=null,bits=[],cells=new Map(),run=false,last=0,emit=0;
 const INK={cross:'#fff',coin:'#fff',peers:'#fff',spot:'#fff'},skills=$$('.grp li'),near=[letters,mail,skills,()=>$$('#units i')];
@@ -533,9 +536,10 @@ const wake=()=>{if(!run){run=true;last=performance.now();requestAnimationFrame(t
 const look=t=>{if(!t||!t.closest)return;const s=t.closest('[data-cur]');if(s){sec=s;mode=s.dataset.cur}else if(!t.closest('#bar'))mode='chain';hot=t.closest('a,button,label');const f=t.closest('input');text=!!f&&f.type!=='range';if(f)hot=f.type==='range'?null:f};
 addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;if(!m.on){root.classList.add('cur');m.on=true;rope.forEach(r=>{r.x=e.clientX;r.y=e.clientY});m.x=e.clientX;m.y=e.clientY}
   const dx=e.clientX-m.x,dy=e.clientY-m.y;m.vx+=dx;m.vy+=dy;m.x=e.clientX;m.y=e.clientY;R.vb+=dx*.0045;R.va-=dy*.0045;idle=0;emit+=Math.hypot(dx,dy);look(e.target);nudge();wake()},{passive:true});
-addEventListener('scroll',()=>{if(m.on){look(document.elementFromPoint(m.x,m.y));idle=0;wake()}},{passive:true});
-root.addEventListener('pointerleave',()=>{m.on=false;hot=null;m.x=m.y=-9999;nudge();wake()});
-addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;m.down=1;R.vb+=.35;for(let i=0;i<12;i++){const a=i/12*6.283+Math.random()*.4,v=3+Math.random()*5;bits.push({k:mode==='coin'?'coin':mode==='hash'?'hex':'sq',x:m.x,y:m.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,g:.22,r:Math.random()*6,s:5+Math.random()*7,t:1,d:.022,c:'0123456789abcdef'[Math.random()*16|0]})}wake()});
+if(fine)addEventListener('scroll',()=>{if(m.on){look(document.elementFromPoint(m.x,m.y));idle=0;wake()}},{passive:true});
+root.addEventListener('pointerleave',e=>{if(e.pointerType==='touch')return;m.on=false;hot=null;m.x=m.y=-9999;nudge();wake()});
+addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;m.down=1;burst(m.x,m.y)});
+const burst=(x,y)=>{R.vb+=.35;for(let i=0;i<12;i++){const a=i/12*6.283+Math.random()*.4,v=3+Math.random()*5;bits.push({k:mode==='coin'?'coin':mode==='hash'?'hex':'sq',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,g:.22,r:Math.random()*6,s:5+Math.random()*7,t:1,d:.022,c:'0123456789abcdef'[Math.random()*16|0]})}wake()};
 addEventListener('pointerup',()=>{m.down=0});
 // Things near the pointer react: letters lift, skills swell, borrowed blocks stretch, buttons lean in
 let magnet=null;
@@ -545,10 +549,26 @@ function nudge(){
   lift(mail,90,(k,x)=>`translateY(${-20*k}px) rotate(${-x*.12*k}deg)`);lift(skills,130,k=>`scale(${1+.2*k})`);
   skills.forEach(l=>{l.style.color=l.__k&&!l.classList.contains('on')?'#c9d6f6':''});
   if(mode==='cross')$$('#units i').forEach(u=>{const b=u.getBoundingClientRect(),k=m.y>b.top-90&&m.y<b.bottom+90?Math.exp(-(((m.x-b.left-b.width/2)/150)**2)):0;u.style.scale=`1 ${1+.13*k}`});
-  if(sec?.id==='top'){const px=(m.x/W-.5),py=(m.y/H-.5);$('#me').style.translate=`${px*-22}px ${Math.max(0,py*14)}px`}
+  if(sec?.id==='top'){const px=m.on?m.x/W-.5:0,py=m.on?m.y/H-.5:0;$('#me').style.translate=`${px*-22}px ${Math.max(0,py*14)}px`}
   const b=hot?.closest('.btn');if(magnet&&magnet!==b){magnet.style.removeProperty('--mx');magnet.style.removeProperty('--my');magnet=null}
   if(b){magnet=b;const r=b.getBoundingClientRect();b.style.setProperty('--mx',(m.x-r.left-r.width/2)*.16+'px');b.style.setProperty('--my',(m.y-r.top-r.height/2)*.2+'px')}}
 const measure=()=>[letters,mail,skills].flat().forEach(el=>{let x=el.offsetWidth/2,y=el.offsetHeight/2,n=el;while(n){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent}el.__b={x,y}});
+// Phones: the cube glides to the finger, tumbles as the page scrolls, then docks at the right edge so it never sits on text
+const goal={x:0,y:0};let finger=null,dock,sy=scrollY,row2=null;
+const light=()=>{const li=mode==='drop'?[...document.querySelectorAll('#mods li')].find(l=>{const b=l.getBoundingClientRect();return m.y>=b.top&&m.y<b.bottom}):null;if(li!==row2){row2?.classList.remove('tap');li?.classList.add('tap');row2=li}};
+if(touch){
+  const under=()=>{const at=finger||m;look(document.elementFromPoint(Math.max(0,Math.min(W-1,at.x)),Math.max(0,Math.min(H-1,at.y))));text=false;if(!finger)hot=null;
+    light()};
+  const rest=()=>{clearTimeout(dock);dock=setTimeout(()=>{if(!finger){goal.x=W-20;idle=0;wake()}},1300)};
+  const follow=e=>{const f=e.touches[0];finger={x:f.clientX,y:f.clientY};goal.x=finger.x;goal.y=Math.max(30,finger.y-48);m.on=true;idle=0;clearTimeout(dock);under();wake()}; // held above the fingertip so it stays visible
+  addEventListener('touchstart',e=>{m.down=1;follow(e)},{passive:true});addEventListener('touchmove',follow,{passive:true});
+  for(const k of ['touchend','touchcancel'])addEventListener(k,e=>{if(e.touches.length)return;finger=null;m.down=0;idle=0;rest();setTimeout(()=>{if(!finger){hot=null;nudge();wake()}},350);wake()},{passive:true});
+  addEventListener('click',e=>{if(e.detail)burst(e.clientX,e.clientY)});
+  addEventListener('scroll',()=>{const d=Math.max(-80,Math.min(80,scrollY-sy));sy=scrollY;if(!m.on)return;R.va-=d*.003;R.vb+=d*.002;emit+=Math.abs(d)*.5;idle=0;under();nudge();rest();wake()},{passive:true});
+  addEventListener('resize',()=>{goal.x=Math.min(goal.x,W-20);goal.y=Math.min(goal.y,H-30);idle=0;wake()});
+  setTimeout(()=>{if(m.on)return;m.x=W+40;m.y=H*.3;goal.x=W-34;goal.y=H*.42;rope.forEach(r=>{r.x=m.x;r.y=m.y});m.on=true;under();wake()},1900);
+}
+const glide=dt=>{const k=Math.min(1,.3*dt),dx=(goal.x-m.x)*k,dy=(goal.y-m.y)*k;if(Math.abs(dx)+Math.abs(dy)<.05)return;if(m.x<-90){m.x=goal.x;m.y=goal.y;rope.forEach(r=>{r.x=m.x;r.y=m.y});return}m.x+=dx;m.y+=dy;m.vx+=dx;m.vy+=dy;R.vb+=dx*.0045;R.va-=dy*.0045;idle=0;emit+=Math.hypot(dx,dy);nudge();light()};
 measure();document.fonts.ready.then(measure);addEventListener('resize',measure);addEventListener('load',measure);new ResizeObserver(measure).observe(document.body);
 
 const V=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]],F=[[0,1,2,3],[4,5,6,7],[0,1,5,4],[2,3,7,6],[1,2,6,5],[0,3,7,4]],N=[[0,0,-1],[0,0,1],[0,-1,0],[0,1,0],[1,0,0],[-1,0,0]];
@@ -559,12 +579,12 @@ const coin=(x,y,s,a)=>{const w=Math.max(.12,Math.abs(Math.cos(a)));g.fillStyle='
 const bit=(k,o)=>bits.length<140&&bits.push({k,x:m.x,y:m.y,vx:0,vy:0,g:0,r:0,s:8,t:1,d:.02,...o});
 
 function tick(now){
-  const dt=Math.min(3,(now-last)/16.7);last=now;idle+=dt;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+  const dt=Math.min(3,(now-last)/16.7);last=now;idle+=dt;if(touch&&m.on)glide(dt);g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
   const ink=INK[mode]||'#0f1c3a',pal=mode==='coin'?shade.white:shade.red,rb=sec?.getBoundingClientRect();
   R.a+=R.va*dt;R.b+=R.vb*dt;R.va*=.9**dt;R.vb*=.9**dt;R.a+=(.62-R.a)*.05*dt;const rest=Math.round((R.b-.78)/1.5708)*1.5708+.78;R.b+=(rest-R.b)*.06*dt; // tips back so three faces show
   if(m.on){
     // per-section layer under the cube
-    if(mode==='cross'&&rb){g.strokeStyle='rgba(255,255,255,.42)';g.lineWidth=1;g.setLineDash([5,6]);g.beginPath();g.moveTo(m.x,Math.max(60,rb.top));g.lineTo(m.x,Math.min(H,rb.bottom));g.moveTo(0,m.y);g.lineTo(W,m.y);g.stroke();g.setLineDash([]);
+    if(mode==='cross'&&rb&&(!touch||idle<50)){g.strokeStyle='rgba(255,255,255,.42)';g.lineWidth=1;g.setLineDash([5,6]);g.beginPath();g.moveTo(m.x,Math.max(60,rb.top));g.lineTo(m.x,Math.min(H,rb.bottom));g.moveTo(0,m.y);g.lineTo(W,m.y);g.stroke();g.setLineDash([]);
       const s=$('#strip').getBoundingClientRect();if(m.y>s.top-20&&m.y<s.bottom+20&&m.x>s.left&&m.x<s.right){const v=(m.x-s.left)/s.width*1.2*+$('#lev').value*1000,t='$'+Math.round(v/10).toString().replace(/$/,'0').replace(/\B(?=(\d{3})+$)/g,',');g.font='600 14px Sora,sans-serif';const w=g.measureText(t).width+20,X=Math.min(m.x+20,W-w-8);g.fillStyle='#d9203a';g.fillRect(X,m.y-40,w,28);g.fillStyle='#fff';g.textBaseline='middle';g.fillText(t,X+10,m.y-25)}}
     if(mode==='peers'){const ps=$$('#flow>div,#vx .pick button').map(e=>e.getBoundingClientRect()).map(b=>({x:b.left+b.width/2,y:b.top+b.height/2})).map(p=>({...p,d:Math.hypot(p.x-m.x,p.y-m.y)})).sort((a,b)=>a.d-b.d).slice(0,4);
       ps.forEach((p,i)=>{const al=Math.max(0,1-p.d/620);g.strokeStyle=`rgba(141,183,251,${al*.8})`;g.lineWidth=1.5;g.beginPath();g.moveTo(m.x,m.y);g.lineTo(p.x,p.y);g.stroke();const q=(now/1100+i*.27)%1;g.fillStyle=`rgba(255,255,255,${al})`;g.fillRect(p.x+(m.x-p.x)*q-3,p.y+(m.y-p.y)*q-3,6,6)});idle=0}
