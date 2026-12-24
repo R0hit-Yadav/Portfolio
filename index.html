@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rohit Yadav</title>
+<meta name="claude:search" content="Personal portfolio website of Rohit Yadav, a Rust and blockchain developer. Visitors read about his work and run small working demos: a leveraged margin account, a Merkle tree, a token mint and an API explorer. Bright sky blue, white, navy and red, with a cut-out portrait leaning on a moving field of 3D blocks, a custom cube cursor that changes in each section, and scroll animation throughout. Also a developer resume site or CV page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Rohit Yadav writes smart contracts and async backends in Rust for Solana, Stellar Soroban, Aptos and Ethereum. Based in Ahmedabad, India.">
+<link rel="preload" href="unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Palette comes from the portrait: the sky, the navy tee, its red print, and white. */
+@font-face{font-family:Unbounded;src:url(unbounded.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:Sora;src:url(sora.woff2) format("woff2");font-weight:100 800;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(jetbrains-mono.woff2) format("woff2");font-weight:100 800;font-display:swap}
+:root{color-scheme:light;--sky:#6ea3f7;--deep:#2f6fe4;--pale:#dbe8ff;--navy:#0f1c3a;--navy2:#1b2c55;--red:#d9203a;--white:#fff;--show:Unbounded,"Arial Black",system-ui,sans-serif;--code:"JetBrains Mono",ui-monospace,Menlo,monospace;--gut:max(5vw,16px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--white);color:var(--navy);font:16px/1.7 Sora,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure,pre{margin:0;padding:0}ul,ol{list-style:none}
+h2{font:700 clamp(30px,4.6vw,62px)/1.06 var(--show);letter-spacing:-.035em;text-wrap:balance}
+h3{font:700 clamp(24px,3vw,40px)/1.1 var(--show);letter-spacing:-.03em;text-wrap:balance}
+p{text-wrap:pretty;max-width:62ch}a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:3px}
+code,pre{font-family:var(--code);font-variant-ligatures:none;font-size:.86em}
+section{padding:clamp(64px,9vw,136px) var(--gut)}.in{max-width:1280px;margin-inline:auto}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:0;border-radius:4px;background:var(--navy);color:#fff;font-weight:600;text-decoration:none;transition:transform .18s,box-shadow .18s;box-shadow:0 5px 0 #050b1b}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 #050b1b}.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #050b1b}
+.btn.w{background:#fff;color:var(--navy);box-shadow:0 5px 0 rgb(15 28 58/.35)}.btn.w:hover{box-shadow:0 7px 0 rgb(15 28 58/.35)}.btn.w:active{box-shadow:0 1px 0 rgb(15 28 58/.35)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}.redbg :focus-visible,.navybg :focus-visible{outline-color:#fff}
+.navybg{background:var(--navy);color:#fff}.skybg{background:var(--sky)}.redbg{background:var(--red);color:#fff}.palebg{background:var(--pale)}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
+.note{font-size:15px;opacity:.82}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#bar{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:clamp(14px,2.6vw,34px);height:60px;padding-inline:var(--gut);color:var(--navy);transition:background .3s,color .3s;font-weight:600;font-size:16px}
+#bar::after{content:"";position:absolute;inset:auto 0 0;height:3px;background:currentColor;transform:scaleX(var(--read,0));transform-origin:left}#bar a{text-decoration:none;padding-block:10px;white-space:nowrap}#bar a:hover{text-decoration:underline;text-decoration-thickness:2px}#bar .me{margin-right:auto;font:700 15px var(--show);letter-spacing:-.03em}
+@media(max-width:620px){#bar .opt{display:none}#bar{font-size:15px}}
+</style>
+<nav id="bar" aria-label="Main">
+  <a class="me" href="#top">Rohit Yadav</a>
+  <a href="#work">Projects</a><a class="opt" href="#experience">Experience</a><a class="opt" href="#skills">Skills</a><a href="#contact">Contact</a>
+</nav>
+
+<style>
+#top{--ph:min(55svh,600px,80vw);--pw:calc(var(--ph)*.8215);--gap:calc(var(--pw)*.35);--fs:min(calc((92vw - var(--gap))/7.42),240px);--x0:calc(50% - var(--fs)*3.71 - var(--gap)/2);--cx:calc(var(--x0) + var(--fs)*3.27 + var(--gap)/2);--floor:23svh;position:relative;height:100svh;min-height:600px;max-height:1080px;padding:0;overflow:hidden;background:linear-gradient(#2f6fe4,#5f98f5 42%,#a9c8fd 74%,#e8f0ff)}
+#top canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#blocks{z-index:3}
+#top h1{position:absolute;z-index:1;inset-inline:0;bottom:calc(var(--floor) + var(--ph)*.72);padding-left:var(--x0);display:flex;gap:var(--gap);color:#fff;font:800 var(--fs)/.8 var(--show);letter-spacing:-.02em}
+#top h1 span{white-space:nowrap}#top h1 i{display:inline-block;font-style:normal;will-change:transform}
+#me{position:absolute;z-index:2;left:calc(var(--cx) - var(--pw)*.372);bottom:var(--floor);width:var(--pw);height:var(--ph);animation:rise 1s cubic-bezier(.16,1,.3,1) both}
+#me img{display:block;width:100%;height:100%}@keyframes rise{from{transform:translateY(14%)}}
+#top .say{position:absolute;z-index:4;bottom:calc(var(--floor) + var(--ph)*.1);left:var(--gut);width:min(24vw,330px);font-size:clamp(15px,1.25vw,18px);line-height:1.55;font-weight:500}
+#top .go{position:absolute;z-index:4;bottom:calc(var(--floor) + var(--ph)*.1);left:calc(var(--cx) + var(--pw)*.72);right:var(--gut);display:grid;gap:18px;justify-items:start;font-size:clamp(15px,1.25vw,18px);line-height:1.55;font-weight:500}
+#top .go div{display:flex;flex-wrap:wrap;gap:14px}
+@media(max-width:980px){#top{--ph:min(56svh,84vw);--floor:20svh}#top .say,#top .go{display:none}}
+@media(max-width:560px){#top{--ph:min(47svh,82vw);--cx:47%;--floor:22svh}
+ #top h1{display:block;bottom:auto;top:76px;padding-inline:var(--gut);font-size:min(22.4vw,15svh);line-height:.96}#top h1 span{display:block;text-align:left}#top h1 span+span{text-align:right}}
+#lead2{display:none;padding:20px var(--gut) 0}#lead2 div{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px}#lead2 p{font-size:18px;font-weight:500}
+@media(max-width:980px){#lead2{display:block}}
+</style>
+<header id="top" data-cur="chain" data-bar="transparent,#fff">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <h1 aria-label="Rohit Yadav"><span aria-hidden="true">Rohit</span><span aria-hidden="true">Yadav</span></h1>
+  <div id="me"><img src="portrait.webp" width="1160" height="1412" alt="Rohit Yadav in glasses and a navy tee, smiling and leaning forward on a ledge"></div>
+  <canvas id="blocks" aria-hidden="true"></canvas>
+  <p class="say">Rust developer writing smart contracts for Solana, Stellar Soroban, Aptos and Ethereum.</p>
+  <div class="go"><p>Now building margin and credit contracts at Vanna Protocol.</p><div><a class="btn" href="#work">See projects</a><a class="btn w" href="#contact">Get in touch</a></div></div>
+</header>
+<div id="lead2" data-bar="#fff,#0f1c3a"><p>Rust developer writing smart contracts for Solana, Stellar Soroban, Aptos and Ethereum. Now building margin and credit contracts at Vanna Protocol.</p><div><a class="btn" href="#work">See projects</a><a class="btn w" href="#contact">Get in touch</a></div></div>
+
+<style>
+#about{padding-top:clamp(76px,7vw,100px);padding-bottom:0}
+#about .big{font:500 clamp(23px,3.1vw,42px)/1.26 var(--show);letter-spacing:-.035em;max-width:27em;text-wrap:pretty}
+#about .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,56px);margin-top:clamp(36px,5vw,72px)}#about .facts p{border-top:2px solid var(--navy);padding-top:14px}
+#chains{margin-top:clamp(48px,7vw,110px);overflow:hidden;color:var(--deep);font:800 clamp(64px,13vw,200px)/1.12 var(--show);letter-spacing:-.03em;white-space:nowrap;padding-bottom:clamp(28px,5vw,80px)}
+#chains div{will-change:transform;padding-left:var(--gut)}#chains span{margin-right:.32em}#chains span:nth-child(2n){color:var(--navy)}
+@media(max-width:700px){#about .facts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="about" data-cur="chain" data-bar="#fff,#0f1c3a">
+  <div class="in">
+    <p class="big">I write Rust that holds and moves money: margin accounts, lending logic, token contracts, and the async services that sit behind them.</p>
+    <div class="facts">
+      <p><strong>Working in blockchain since December 2024.</strong> First at CodeZeros on production Rust systems, now at Vanna Protocol.</p>
+      <p><strong>Contracts first.</strong> Rust on Solana and Soroban, Move on Aptos, Solidity on Ethereum.</p>
+      <p><strong>Systems behind them.</strong> Tokio, libp2p, cryptography and distributed storage, with Next.js or React on top when a product needs it.</p>
+    </div>
+  </div>
+</section>
+<div id="chains" aria-label="Chains: Solana, Stellar, Aptos, Ethereum"><div aria-hidden="true"><span>Solana</span><span>Stellar</span><span>Aptos</span><span>Ethereum</span><span>Solana</span><span>Stellar</span></div></div>
+
+<style>
+#vanna .top{align-items:end;margin-bottom:clamp(36px,5vw,72px)}#vanna .top p{font-size:17px}
+#strip{position:relative;height:clamp(130px,19vw,240px);margin-block:48px 14px}
+#units{position:absolute;inset:0 auto 0 0;display:flex;gap:4px;transition:width .45s cubic-bezier(.2,.9,.3,1)}
+#units i{flex:1;transform-origin:bottom;background:#fff;border-radius:3px;transition:background .35s;animation:pop .35s both}#units i:first-child{background:var(--sky)}#strip.dead #units i{background:var(--red)}
+@keyframes pop{from{transform:scaleY(.2);opacity:0}}
+#line{position:absolute;top:-34px;bottom:-10px;width:0;border-left:3px solid var(--red);transition:left .45s cubic-bezier(.2,.9,.3,1)}#strip.dead #line{border-color:#fff}
+#line span{position:absolute;top:-4px;left:10px;white-space:nowrap;font-weight:600;font-size:15px}#line.flip span{left:auto;right:10px}
+.key{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px}.key span::before{content:"";display:inline-block;width:13px;height:13px;border-radius:2px;margin-right:8px;vertical-align:-1px;background:var(--sky)}.key span+span::before{background:#fff}
+#vout{font:700 clamp(23px,3.3vw,44px)/1.14 var(--show);letter-spacing:-.035em;min-height:2.3em;margin-top:40px;max-width:24em}
+.ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:20px clamp(20px,4vw,56px);align-items:end;margin-top:28px}.ctl label{display:grid;gap:4px;font-weight:600}.ctl label span{display:flex;justify-content:space-between}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:#46598a}input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#46598a}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-12px;border-radius:4px;background:#fff;border:0}input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:4px;background:#fff;border:0}
+#vanna .did{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:clamp(48px,6vw,88px)}#vanna .did li{border-top:1px solid #6d80b3;padding-top:14px}#vanna .did strong{display:block;margin-bottom:4px}
+@media(max-width:900px){#vanna .did{grid-template-columns:repeat(2,minmax(0,1fr))}.ctl{grid-template-columns:minmax(0,1fr)}.ctl .btn{justify-self:start}}@media(max-width:520px){#vanna .did{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="vanna" data-cur="cross" class="navybg" data-bar="#0f1c3a,#fff">
+  <div class="in">
+    <div class="two top" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))"><h2>At Vanna I build the margin account</h2><p>Vanna lets a trader borrow several times their own deposit. My contracts, in Rust on Solana and Stellar Soroban, track that debt and close the account before lenders can lose money. Move the sliders to see the rule at work.</p></div>
+    <div id="strip"><div id="units"></div><div id="line"><span>Liquidation line</span></div></div>
+    <div class="key"><span>Trader’s own $1,000</span><span>Borrowed from the lender pool</span></div>
+    <p id="vout" aria-live="polite"></p>
+    <div class="ctl">
+      <label for="lev"><span>Leverage <output id="levo"></output></span><input id="lev" type="range" min="1" max="10" step="1" value="4"></label>
+      <label for="px"><span>Price change <output id="pxo"></output></span><input id="px" type="range" min="-60" max="20" step="1" value="0"></label>
+      <button class="btn w" id="crash" type="button">Drop price 20%</button>
+    </div>
+    <p class="note" style="margin-top:20px">A simplified model with an example liquidation threshold (assets at 105% of debt), not Vanna’s live parameters.</p>
+    <ul class="did">
+      <li><strong>Margin accounts</strong>Multi-collateral deposits, borrowing, repayment and health factor checks.</li>
+      <li><strong>Up to 10x leverage</strong>Composable credit contracts on Solana and Soroban.</li>
+      <li><strong>Oracles and liquidation</strong>Price feeds and rules that protect under-collateralized lending pools.</li>
+      <li><strong>Live on Stellar testnet</strong>Contract features for the Earn, Margin, Trade and Farm sections of the app.</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+#work{padding-bottom:clamp(40px,5vw,72px)}#work p{font-size:18px;margin-top:20px}
+.stack{font-size:15px;margin-top:22px;font-weight:600}.gh{display:inline-block;margin-top:22px;font-weight:600;padding-block:8px}
+.proj .two>div:first-child p{margin-top:18px}
+.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.act input{flex:1 1 130px;height:48px;border:2px solid var(--navy);border-radius:4px;background:#fff;color:var(--navy);padding:0 14px;font-size:17px}
+</style>
+<section id="work" data-cur="chain" data-bar="#fff,#0f1c3a"><div class="in"><h2>Projects you can run on this page</h2><p>Each demo follows the logic in the repository it links to. You don’t need a wallet, and nothing touches a network.</p></div></section>
+
+<style>
+#sol{overflow:hidden}#sol .two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+#stage{position:relative;display:grid;place-items:center;height:clamp(320px,40vw,520px);perspective:1100px}
+#coin{--d:clamp(230px,29vw,390px);position:relative;width:var(--d);height:var(--d);transform-style:preserve-3d;transform:rotateX(14deg) rotateY(-24deg)}
+#coin i{position:absolute;inset:0;border-radius:50%;background:#3f77d8}#coin svg{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden}
+.bit{position:absolute;width:30px;height:30px;border-radius:50%;background:var(--sky);border:4px solid #fff;pointer-events:none}
+.form{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-top:26px;max-width:480px}.form label{display:grid;gap:6px;font-weight:600}.form input{height:48px;border:0;border-radius:4px;padding:0 14px;background:#fff;color:var(--navy);font-size:17px;width:100%}
+.sup{display:flex;flex-wrap:wrap;gap:8px 40px;margin-top:24px}.sup b{display:block;font:700 clamp(24px,3vw,38px)/1.2 var(--show);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+@media(max-width:860px){#sol .two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="redbg proj" id="sol" data-cur="coin" data-bar="#d9203a,#fff"><div class="in two">
+  <div><h3>SOLmate, a token launch dApp for Solana</h3>
+    <p>Create, mint, burn and airdrop SPL tokens on Mainnet, Devnet or Testnet. Names and symbols are stored through Metaplex Token Metadata, and SOL balances update live.</p>
+    <div class="form"><label for="tn">Token name<input id="tn" maxlength="18" value="Rohit Token" autocomplete="off"></label><label for="ts">Symbol<input id="ts" maxlength="5" value="RUST" autocomplete="off"></label></div>
+    <div class="sup"><div>Supply<b id="sup"></b></div><div>In your wallet<b id="own"></b></div></div>
+    <div class="act"><button class="btn" id="mint" type="button">Mint 1,000</button><button class="btn" id="burn" type="button">Burn 1,000</button><button class="btn" id="air" type="button">Airdrop 1,000</button></div>
+    <p class="note" id="solmsg" aria-live="polite">A practice token that exists only on this page.</p>
+    <p class="stack">Solana, SPL Token, Metaplex, @solana/web3.js, Next.js, TypeScript</p>
+    <a class="gh" href="https://github.com/R0hit-Yadav/Solana_Token">Solana_Token on GitHub</a></div>
+  <div id="stage"><div id="coin"></div></div>
+</div></section>
+
+<style>
+#tree{position:relative;height:clamp(300px,34vw,430px);margin-top:44px}#tree svg{position:absolute;inset:0;width:100%;height:100%}
+#tree path{fill:none;stroke:#b4c6ea;stroke-width:2;vector-effect:non-scaling-stroke;transition:stroke .3s}#tree path.on{stroke:var(--deep);stroke-width:5}
+.nd{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:92px;height:44px;border:0;border-radius:4px;background:var(--pale);color:var(--navy);font:14px var(--code);transition:background .3s,color .3s;padding:0}
+.nd.on{background:var(--deep);color:#fff}.nd.sib{background:var(--navy);color:#fff}.nd.chg{background:var(--red);color:#fff}button.nd:hover{outline:3px solid var(--navy)}
+#leaves{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;font-weight:600;font-size:15px;margin-top:6px}
+#mk .act{align-items:end;margin-top:32px}#mk .act label{display:grid;gap:6px;font-weight:600;flex:0 1 320px}#mk .act label input{width:100%;flex:none}
+#root{font:clamp(14px,1.7vw,21px)/1.5 var(--code);overflow-wrap:anywhere;margin-top:28px;max-width:none}#root b{font-family:Sora,sans-serif;display:block;font-size:17px}#mk .hd{display:grid;grid-template-columns:5fr 7fr;gap:20px clamp(32px,6vw,96px)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:15px;margin-top:18px}.lg i{display:inline-block;width:13px;height:13px;border-radius:2px;margin-right:8px;vertical-align:-1px}
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:56px}.more li{border-top:2px solid var(--navy);padding-top:14px}.more strong{display:block}
+@media(max-width:860px){#mk .hd,.more{grid-template-columns:minmax(0,1fr)}}@media(max-width:700px){.nd{width:40px;font-size:0}#leaves{font-size:13px;height:92px}#leaves span{writing-mode:vertical-rl;justify-self:center;text-align:left}}
+</style>
+<section class="proj" id="mk" data-cur="hash" data-bar="#fff,#0f1c3a"><div class="in">
+  <div class="hd"><h3>Rust Blockchain Toolkit: the Merkle tree</h3><div><p>A command-line tool that builds Merkle trees with SHA-256, SHA-512 or Blake2b, then creates and checks inclusion proofs. Below it runs in your browser with real SHA-256 and the same pairing rule as my Rust code.</p><p style="margin-top:12px">Pick a leaf to see its proof. Edit it, and every hash above it changes.</p></div></div>
+  <div id="tree"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div><div id="leaves" aria-hidden="true"></div>
+  <div class="lg"><span><i style="background:var(--deep)"></i>Path to the root</span><span><i style="background:var(--navy)"></i>Hashes the proof needs</span><span><i style="background:var(--red)"></i>Changed by your edit</span></div>
+  <div class="act"><label for="leaf">Edit the selected leaf<input id="leaf" type="text" maxlength="40" autocomplete="off"></label><button class="btn w" id="reset" type="button">Restore leaves</button></div>
+  <p id="root" aria-live="polite"></p>
+  <ul class="more">
+    <li><strong>Peer-to-peer file store</strong>Files are found through a libp2p Kademlia DHT, kept in Sled and served over a Warp HTTP API.</li>
+    <li><strong>Serialization benchmarks</strong>Speed and payload size of bincode, serde_json and protobuf, measured with Criterion.</li>
+    <li><strong>All of it is public</strong><a href="https://github.com/R0hit-Yadav/Web3_Rust_X_Blockchain">Web3_Rust_X_Blockchain on GitHub</a>, with smaller tools in <a href="https://github.com/R0hit-Yadav/Rust_CLI_Applications">Rust_CLI_Applications</a>.</li>
+  </ul>
+</div></section>
+
+<style>
+#vx .pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px}#vx .pick button{min-height:48px;border:1px solid #6d80b3;border-radius:4px;background:none;color:#fff;padding:0 16px;font:14px var(--code);text-align:left}#vx .pick button[aria-pressed=true]{background:#fff;color:var(--navy);border-color:#fff}
+#vx .pick .ch{margin-left:auto;display:flex;gap:8px}#vx .ch button{font:600 16px Sora,sans-serif}
+#flow{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,8vw,120px);margin-top:36px}#flow div{position:relative;background:var(--sky);color:var(--navy);border-radius:6px;padding:20px;min-height:112px}#flow b{display:block;font:700 clamp(17px,2vw,26px)/1.2 var(--show);letter-spacing:-.03em;overflow-wrap:anywhere}
+#flow div+div::before{content:"";position:absolute;right:100%;top:50%;width:clamp(24px,8vw,120px);border-top:3px solid #6d80b3}
+#pk{position:absolute;z-index:2;top:50%;left:0;width:20px;height:20px;margin:-10px;border-radius:4px;background:var(--red);opacity:0}
+#res{margin-top:28px;padding:22px;background:var(--navy2);border-radius:6px;overflow-x:auto;font-size:15px;line-height:1.6;min-height:12.5em}
+@media(max-width:700px){#flow{grid-template-columns:minmax(0,1fr)}#flow div{min-height:0}#flow div+div::before{right:auto;left:40px;top:-24px;width:0;height:24px;border-top:0;border-left:3px solid #6d80b3}#vx .pick .ch{margin-left:0}}
+</style>
+<section class="navybg proj" id="vx" data-cur="peers" data-bar="#0f1c3a,#fff"><div class="in">
+  <div class="two"><h3>VaultX, built for MIT Bitcoin Expo 2025</h3><div><p>One dashboard for wallets on two Ethereum test networks: live balances, gas tracking and transaction history. MetaMask signs, so keys stay with the user, and multi-signature wallets are written in Solidity.</p><p class="stack">Rust, Warp, ethers-rs, Web3.rs, Solidity, React, Vite, MetaMask, IPFS</p><a class="gh" href="https://github.com/R0hit-Yadav/MIT_BITCOIN-2025">MIT_BITCOIN-2025 on GitHub</a></div></div>
+  <div class="pick" role="group" aria-label="API request"><button type="button" data-r="balance" aria-pressed="true">GET /balance/{address}/{chain}</button><button type="button" data-r="send" aria-pressed="false">POST /send</button><button type="button" data-r="history" aria-pressed="false">GET /history/{address}/{chain}</button><div class="ch"><button type="button" data-c="holesky" aria-pressed="true">Holesky</button><button type="button" data-c="sepolia" aria-pressed="false">Sepolia</button></div></div>
+  <div id="flow"><span id="pk"></span><div><b>React app</b>Vite, MetaMask</div><div><b>Rust server</b>Warp on port 3030</div><div><b id="up"></b><span id="upd"></span></div></div>
+  <pre id="res" tabindex="0" aria-label="Example response"></pre>
+  <p class="note" style="margin-top:12px">Response fields match the server code. Values are examples.</p>
+</div></section>
+
+<style>
+#mods{margin-top:44px}#mods li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6px clamp(32px,6vw,96px);align-items:baseline;border-top:2px solid var(--navy);padding-block:20px;position:relative;isolation:isolate}
+#mods li::before{content:"";position:absolute;inset:-2px calc(var(--gut)*-1) 0;background:var(--deep);z-index:-1;transform:scaleY(0);transform-origin:var(--from,bottom);transition:transform .32s cubic-bezier(.2,.8,.2,1)}#mods li>*{transition:transform .32s cubic-bezier(.2,.8,.2,1),color .2s}@media(hover:hover){#mods li:hover{color:#fff}#mods li:hover::before{transform:scaleY(1)}#mods li:hover b{transform:translateX(22px)}#mods li:hover code{color:#fff}}
+#mods b{font:700 clamp(20px,2.5vw,33px)/1.2 var(--show);letter-spacing:-.035em}#mods code{color:#2458bd;transition:color .2s;overflow-wrap:anywhere}
+@media(max-width:700px){#mods li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="proj" id="move" data-cur="drop" data-bar="#fff,#0f1c3a"><div class="in">
+  <div class="two"><h3>Seven Move modules on Aptos</h3><div><p>Small, single-purpose contracts, each with the functions a user can call.</p><a class="gh" href="https://github.com/R0hit-Yadav/Move_Aptos">Move_Aptos on GitHub</a></div></div>
+  <ul id="mods">
+    <li><b>DAO voting</b><div>Stake to vote, one vote per address, no unstaking mid-proposal.<br><code>stake, unstake, create_proposal, vote_on_proposal</code></div></li>
+    <li><b>Token launchpad</b><div>Launch a fungible asset and collect a mint fee.<br><code>create_fa, mint_fa, update_mint_fee_collector</code></div></li>
+    <li><b>Whitelisting</b><div>A vault that only approved addresses can use.<br><code>create_vault, add_to_whitelist, deposit, withdraw, transfer</code></div></li>
+    <li><b>Loyalty rewards</b><div>Reward tokens that expire if they aren’t redeemed.<br><code>mint_tokens, redeem_tokens, withdraw_expired_tokens</code></div></li>
+    <li><b>Lottery</b><div>Players add APT to a pot and the contract picks a winner.<br><code>place_bet, pickWinner</code></div></li>
+    <li><b>Multisig</b><div>A shared admin account updates on-chain state.<br><code>update_message</code></div></li>
+    <li><b>Attendance</b><div>A student register kept on-chain.<br><code>create_student, increment_attendance</code></div></li>
+  </ul>
+  <p style="margin-top:36px">Also on GitHub: a <a href="https://github.com/R0hit-Yadav/DAO_Voting_System">DAO voting system</a> with a Rust backend, and the <a href="https://github.com/R0hit-Yadav/Hack-IIT-K-2025">threat intelligence extractor</a> from Hack IIT-K.</p>
+</div></section>
+
+<style>
+#experience .job{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px clamp(32px,6vw,96px);padding-block:36px;border-top:2px solid var(--navy)}#experience h2{margin-bottom:clamp(32px,5vw,64px)}
+#experience .job li{padding-left:22px;position:relative;margin-bottom:10px;max-width:62ch}#experience .job li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;background:var(--deep);border-radius:2px}
+.span{display:flex;gap:4px;margin-top:20px;flex-wrap:wrap;max-width:380px}.span i{width:14px;height:14px;border-radius:2px;background:var(--deep)}.now .span i:last-child{background:var(--red)}
+@media(max-width:700px){#experience .job{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="experience" data-cur="grid" class="palebg" data-bar="#dbe8ff,#0f1c3a"><div class="in">
+  <h2>Experience</h2>
+  <div class="job now"><div><h3>Vanna Protocol</h3><p>Rust Developer, September 2026 to now</p><div class="span" data-n="4" role="img" aria-label="4 months, one block each"></div></div>
+    <ul><li>Build Rust smart contracts for a composable credit protocol on Solana and Stellar Soroban, with up to 10x leverage.</li><li>Implement margin accounts: multi-collateral deposits, borrowing, repayment and health factor checks.</li><li>Integrate price oracles and the liquidation rules that protect lender pools.</li><li>Ship contract features for the live Stellar testnet app.</li></ul></div>
+  <div class="job"><div><h3>CodeZeros</h3><p>Rust Developer, December 2024 to August 2026</p><div class="span" data-n="21" role="img" aria-label="21 months, one block each"></div></div>
+    <ul><li>Improved the performance and scalability of production blockchain systems in Rust.</li><li>Built asynchronous modules on Tokio that raised throughput and cut request latency.</li><li>Wrote and maintained Move smart contracts, with a focus on security, correctness and gas use.</li><li>Worked in a cross-functional Agile team: features, Cargo dependencies and code review.</li></ul></div>
+</div></section>
+
+<style>
+#skills .pick{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 44px}#skills .pick button{min-height:46px;padding:0 16px;border:2px solid #fff;border-radius:4px;background:none;color:#fff;font-weight:600}#skills .pick button[aria-pressed=true]{background:#fff;color:var(--navy)}
+.grp{display:grid;grid-template-columns:170px minmax(0,1fr);gap:4px 28px;padding-block:16px;border-top:1px solid #46598a}.grp>span{padding-top:.4em}
+.grp ul{display:flex;flex-wrap:wrap;gap:2px .8em;font:700 clamp(19px,2.35vw,32px)/1.4 var(--show);letter-spacing:-.035em}.grp li{color:#8d9dc6;transition:color .3s;will-change:transform}.grp li.on{color:#fff}
+@media(max-width:700px){.grp{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="skills" data-cur="spot" class="navybg" data-bar="#0f1c3a,#fff"><div class="in">
+  <h2>Skills, and where I used them</h2>
+  <div class="pick" role="group" aria-label="Show skills used in"></div><div id="grps"></div>
+</div></section>
+
+<style>
+#wins{padding-block:clamp(56px,7vw,110px)}#wins ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,5vw,72px)}#wins b{display:block;font:800 clamp(38px,4.3vw,64px)/1 var(--show);letter-spacing:-.045em;margin-bottom:16px;color:var(--red)}
+@media(max-width:760px){#wins ul{grid-template-columns:minmax(0,1fr)}}
+#contact{position:relative;padding-bottom:0;background:linear-gradient(#2f6fe4,#7fb0fa 60%,#dbe8ff);overflow:hidden}
+#contact h2{color:#fff;max-width:17em}#mail{display:inline-block;font:700 clamp(18px,4.3vw,58px)/1.2 var(--show);letter-spacing:-.05em;margin-top:clamp(28px,4vw,52px);color:var(--navy);text-decoration-thickness:3px;white-space:nowrap}
+#contact .row{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}#contact .soc{display:flex;flex-wrap:wrap;gap:6px 32px;margin-top:40px;font-weight:600;font-size:18px}#contact .soc a{padding-block:10px}
+#floor{position:relative;height:clamp(200px,30vw,400px);margin-inline:calc(var(--gut)*-1)}#floor canvas{position:absolute;inset:0;width:100%;height:100%}
+footer{background:#fff;padding:18px var(--gut) 30px;font-size:15px}
+</style>
+<section id="wins" data-cur="drop" data-bar="#fff,#0f1c3a"><div class="in"><ul>
+  <li><b>Top 100</b>of more than 1,200 teams, and a semi-finalist, at Hack IIT-K, IIT Kanpur’s cybersecurity and blockchain hackathon.</li>
+  <li><b>Top 50</b>teams chosen for the final round of the Odoo Hackathon.</li>
+  <li><b>MIT 2025</b>Built VaultX, a cross-chain asset manager, for the MIT Bitcoin Expo.</li></ul></div></section>
+<section id="contact" data-cur="chain" data-bar="#2f6fe4,#fff"><div class="in">
+  <h2>Need someone who writes Rust and smart contracts? Write to me.</h2>
+  <a id="mail" href="mailto:rohitkyadav2312@gmail.com">rohitkyadav2312@gmail.com</a>
+  <div class="row"><button class="btn" id="copy" type="button">Copy email</button><a class="btn w" href="https://www.linkedin.com/in/rohityadav2312/">Message on LinkedIn</a></div>
+  <div class="soc"><a href="https://github.com/R0hit-Yadav">GitHub</a><a href="https://leetcode.com/u/IND_ROHIT/">LeetCode</a><a href="https://x.com/RohitYadav2312">X</a><span style="padding-block:10px;font-weight:500">Ahmedabad, India</span></div>
+  </div><div id="floor"><canvas aria-hidden="true"></canvas></div>
+</section>
+<footer>Rohit Yadav, 2026. Set in Unbounded, a typeface paid for on-chain by the Polkadot treasury.</footer>
+
+<script>
+{ // Shared: nav colour, scroll-linked type
+const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const bar=$('#bar'),zones=[...document.querySelectorAll('[data-bar]')],row=$('#chains div'),name=[...document.querySelectorAll('#top h1 span')],me=$('#me img');
+const paint=()=>{
+  let z=zones[0];for(const s of zones){const b=s.getBoundingClientRect();if(b.height&&b.top<=30)z=s}
+  const [bg,ink]=z.dataset.bar.split(',');bar.style.background=z.id==='top'&&scrollY>z.offsetHeight*.45?'#2f6fe4':bg;bar.style.color=ink;
+  if(still)return;
+  const y=scrollY,h=innerHeight;
+  if(y<h*1.2&&innerWidth>980){name[0].style.translate=`${-y*.35}px 0`;name[1].style.translate=`${y*.35}px 0`}
+  const r=$('#chains').getBoundingClientRect(),k=(h-r.top)/(h+r.height);
+  if(k>-.2&&k<1.2)row.style.transform=`translateX(${-k*(row.scrollWidth-innerWidth)*.75}px)`;
+};
+addEventListener('scroll',()=>requestAnimationFrame(paint),{passive:true});addEventListener('resize',paint);paint();
+$('#copy').onclick=async e=>{try{await navigator.clipboard.writeText('rohitkyadav2312@gmail.com');e.target.textContent='Email copied'}catch{e.target.textContent='Select the address above to copy it'}setTimeout(()=>e.target.textContent='Copy email',2400)};
+document.querySelectorAll('.span').forEach(s=>s.innerHTML='<i></i>'.repeat(+s.dataset.n));
+}
+</script>
+
+<script>
+{ // Sky: soft clouds drawn in a fragment shader at low resolution
+const cv=document.getElementById('sky'),gl=cv.getContext('webgl',{antialias:false,alpha:false}),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(gl){
+const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
+const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'));
+gl.attachShader(p,sh(gl.FRAGMENT_SHADER,`precision highp float;uniform vec2 r,m;uniform float t;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<6;i++){s+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return s;}
+void main(){vec2 u=gl_FragCoord.xy/r,q=vec2(u.x*r.x/r.y,u.y);
+ vec3 c=mix(vec3(.91,.945,1.),vec3(.60,.76,.99),smoothstep(.12,.42,u.y));c=mix(c,vec3(.33,.57,.95),smoothstep(.38,.72,u.y));c=mix(c,vec3(.17,.42,.88),smoothstep(.7,1.05,u.y));
+ vec2 d=q-m;q+=d*.10*exp(-dot(d,d)*7.);
+ vec2 w=q*vec2(1.5,2.5)+vec2(t*.018,0.);float f=fb(w+.9*fb(w*1.2+t*.012));
+ float up=fb(w+vec2(.05,.09)+.9*fb((w+vec2(.05,.09))*1.2+t*.012));
+ float band=smoothstep(.98,.42,u.y);float a=smoothstep(.50-.06*band,.80,f)*mix(.35,.95,band);
+ vec3 k=mix(vec3(.74,.84,.98),vec3(1.),smoothstep(-.05,.09,f-up+.03));
+ gl_FragColor=vec4(mix(c,k,a),1.);}`));
+gl.linkProgram(p);gl.useProgram(p);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+gl.enableVertexAttribArray(0);gl.bindAttribLocation(p,0,'a');gl.vertexAttribPointer(gl.getAttribLocation(p,'a'),2,gl.FLOAT,false,0,0);
+const U=k=>gl.getUniformLocation(p,k),ur=U('r'),um=U('m'),ut=U('t');let mx=-9,my=-9,on=true,last=0;
+const size=()=>{const b=cv.parentNode;cv.width=Math.max(2,b.clientWidth*.4|0);cv.height=Math.max(2,b.clientHeight*.4|0);gl.viewport(0,0,cv.width,cv.height);draw(last)};
+const draw=t=>{gl.uniform2f(ur,cv.width,cv.height);gl.uniform2f(um,mx,my);gl.uniform1f(ut,t/1000+40);gl.drawArrays(gl.TRIANGLES,0,3)};
+cv.parentNode.addEventListener('pointermove',e=>{const b=cv.parentNode.getBoundingClientRect();mx=(e.clientX-b.left)/b.height;my=1-(e.clientY-b.top)/b.height});
+size();addEventListener('resize',size);
+const io=new IntersectionObserver(([e])=>{on=e.isIntersecting;if(on&&!still)requestAnimationFrame(loop)});
+const loop=t=>{if(!on)return;if(t-last>40){last=t;draw(t)}requestAnimationFrame(loop)};io.observe(cv);
+}}
+</script>
+
+<script>
+{ // Blocks: an instanced field of cubes. A red chain grows across it; pointer lifts blocks, click adds one.
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function field(cv,host,o){
+  const gl=cv.getContext('webgl2',{antialias:true,alpha:true,premultipliedAlpha:true});if(!gl){cv.style.background=`linear-gradient(transparent ${100-o.fall}%,#fff 0)`;return}
+  const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(x));return x};
+  const p=gl.createProgram();
+  gl.attachShader(p,sh(gl.VERTEX_SHADER,`#version 300 es
+  layout(location=0)in vec3 v;layout(location=1)in vec3 n;layout(location=2)in vec4 i;uniform mat4 M;out vec3 N,W;out float R,H;out vec2 L;
+  void main(){float y=mix(-6.,i.z,v.y);W=vec3(i.x+v.x*.94,y,i.y+v.z*.94);N=n;R=i.w;H=i.z;L=n.y>.5?v.xz:vec2(n.x!=0.?v.z:v.x,0.);gl_Position=M*vec4(W,1);}`));
+  gl.attachShader(p,sh(gl.FRAGMENT_SHADER,`#version 300 es
+  precision highp float;in vec3 N,W;in float R,H;in vec2 L;uniform float man,fz;out vec4 c;
+  void main(){float d=H-W.y;vec3 top=mix(mix(vec3(.84,.905,1.),vec3(1.),smoothstep(-.55,.35,H)),vec3(.87,.14,.24),R),fr=mix(vec3(.70,.81,.98),vec3(.66,.07,.17),R),sd=mix(vec3(.50,.66,.93),vec3(.50,.04,.13),R);
+  vec3 k;if(N.y>.5){k=top;vec2 e=smoothstep(.46,.5,abs(L));k=mix(k,vec3(1.),max(e.x,e.y)*.35*R);float s=man*exp(-pow(W.x/3.6,2.))*smoothstep(fz+3.2,fz+.2,W.z);k*=1.-s*vec3(.42,.34,.2);}
+  else{k=abs(N.x)>.5?sd:fr;k=mix(k,mix(vec3(.40,.56,.86),vec3(.36,.02,.10),R),smoothstep(0.,1.6,d)*.55);}
+  k=mix(k,vec3(1.),smoothstep(fz+9.,fz+15.,W.z)*(N.y>.5?.0:.4)*(1.-R*.6));c=vec4(k,1);}`));
+  gl.linkProgram(p);gl.useProgram(p);
+  const g=[];for(const [n,a,b] of [[[0,1,0],[1,0,0],[0,0,1]],[[0,0,1],[1,0,0],[0,1,0]],[[1,0,0],[0,0,1],[0,1,0]],[[-1,0,0],[0,0,1],[0,1,0]]])for(const [s,t] of [[-1,-1],[1,-1],[1,1],[-1,-1],[1,1],[-1,1]]){const q=[0,1,2].map(j=>n[j]*.5+a[j]*s*.5+b[j]*t*.5);g.push(q[0],q[1]+.5,q[2],...n)}
+  const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(g),gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,24,0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,3,gl.FLOAT,false,24,12);
+  const ib=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,ib);gl.enableVertexAttribArray(2);gl.vertexAttribPointer(2,4,gl.FLOAT,false,16,0);gl.vertexAttribDivisor(2,1);
+  gl.enable(gl.DEPTH_TEST);const U=k=>gl.getUniformLocation(p,k);
+  // camera: fixed pitch; the far row is placed at o.fall% of the canvas height from the bottom
+  const NZ=13,fz=-6;let nx=0,D,M,asp,tan,eye,F,Up,shift,on=false,t0=0,mouse=null,chain=[],step=0;
+  const build=()=>{
+    const w=host.clientWidth,h=host.clientHeight,dpr=Math.min(devicePixelRatio||1,2);cv.width=w*dpr;cv.height=h*dpr;gl.viewport(0,0,cv.width,cv.height);
+    asp=w/h;const px=Math.max(34,Math.min(64,w/24)); // size in px of a far-row block
+    const pitch=.42,dist=20;F=[0,-Math.sin(pitch),-Math.cos(pitch)];Up=[0,Math.cos(pitch),-Math.sin(pitch)];
+    eye=[0,-F[1]*dist,fz-F[2]*dist]; // looks at the far row
+    tan=h/(2*px*dist);shift=(o.fall/50)-1; // move the far row to its height
+    const f=1/tan,a=f/asp,n=1,z=80,A=(z+n)/(n-z),B=2*z*n/(n-z);
+    const V=[1,0,0,0, 0,Up[1],-F[1],0, 0,Up[2],-F[2],0, 0,-(Up[1]*eye[1]+Up[2]*eye[2]),F[1]*eye[1]+F[2]*eye[2],1];
+    const P=[a,0,0,0, 0,f,0,0, 0,-shift,A,-1, 0,0,B,0];
+    M=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++){let s=0;for(let k=0;k<4;k++)s+=P[k*4+r]*V[c*4+k];M[c*4+r]=s}
+    const nn=Math.ceil(w/px/2)*2+5;if(nn!==nx){nx=nn;D=new Float32Array(nx*NZ*4);for(let z=0;z<NZ;z++)for(let x=0;x<nx;x++){const k=(z*nx+x)*4;D[k]=x-(nx-1)/2;D[k+1]=fz+z;D[k+2]=still?0:-5;D[k+3]=0}
+      const c=Math.floor(nx*.5);chain=[];for(let i=0;i<9;i++)chain.push([c-7+Math.min(i,5),i<6?4:4+i-5])}
+    gl.uniformMatrix4fv(U('M'),false,M);gl.uniform1f(U('man'),o.man?1:0);gl.uniform1f(U('fz'),fz);
+    frame(performance.now(),true)};
+  const grow=()=>{const [x,z]=chain[chain.length-1],op=[[1,0],[-1,0],[0,1],[0,-1]].map(d=>[x+d[0],z+d[1]]).filter(([a,b])=>a>1&&a<nx-2&&b>1&&b<NZ-3&&!chain.some(c=>c[0]===a&&c[1]===b));chain.push(op.length?op[Math.random()*op.length|0]:[nx>>1,3]);if(chain.length>13)chain.shift()};
+  const frame=(t,snap)=>{
+    const s=t/1000,age=(t-t0)/1000;
+    for(let z=0;z<NZ;z++)for(let x=0;x<nx;x++){const k=(z*nx+x)*4,X=D[k],Z=D[k+1],far=Math.min(1,z/2.5);
+      let h=far*(.34*Math.sin(X*.55+s*.7)+.26*Math.sin(Z*.8-s*.55+X*.2))-(o.man&&z<2&&Math.abs(X)<5?.0:0);
+      let ci=-1;for(let i=0;i<chain.length;i++)if(chain[i][0]===x&&chain[i][1]===z)ci=i;
+      if(ci>=0)h+=.5+(ci===chain.length-1?.35:0);
+      if(mouse){const dx=X-mouse[0],dz=Z-mouse[1];h+=1.25*far*Math.exp(-(dx*dx+dz*dz)/3.2)}
+      const wait=!still&&age<2.4&&age<Math.hypot(X,z)*.045;if(wait&&!snap)continue;
+      const e=still||snap&&age>2.4?1:.11;D[k+2]+=(h-D[k+2])*e;D[k+3]+=((ci>=0?1:0)-D[k+3])*(still?1:.16)}
+    gl.bindBuffer(gl.ARRAY_BUFFER,ib);gl.bufferData(gl.ARRAY_BUFFER,D,gl.DYNAMIC_DRAW);
+    gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.drawArraysInstanced(gl.TRIANGLES,0,24,nx*NZ)};
+  const hit=e=>{const b=host.getBoundingClientRect(),X=((e.clientX-b.left)/b.width*2-1)*tan*asp,Y=(1-(e.clientY-b.top)/b.height*2-shift)*tan,d=[X,F[1]+Up[1]*Y,F[2]+Up[2]*Y];if(d[1]>-.05)return null;const q=-eye[1]/d[1],z=eye[2]+d[2]*q;return z<fz-1.5||z>fz+NZ+1?null:[X*q,z]};
+  host.addEventListener('pointermove',e=>{mouse=hit(e)});host.addEventListener('pointerleave',()=>mouse=null);
+  host.addEventListener('click',e=>{if(e.target.closest('a,button'))return;const m=hit(e);if(!m)return;const x=Math.round(m[0]+(nx-1)/2),z=Math.round(m[1]-fz);if(x>=0&&x<nx&&z>=0&&z<NZ){chain=chain.filter(c=>c[0]!==x||c[1]!==z);chain.push([x,z]);if(still)frame(0)}});
+  const loop=t=>{if(!on)return;if(t-step>900){step=t;grow()}frame(t);requestAnimationFrame(loop)};
+  t0=performance.now();build();addEventListener('resize',build);
+  const io=new IntersectionObserver(([e])=>{const was=on;on=e.isIntersecting&&!still;if(on&&!was){if(!o.man&&!o.seen){o.seen=1;t0=performance.now()}requestAnimationFrame(loop)}});io.observe(cv);
+}
+const hero=document.getElementById('top');field(document.getElementById('blocks'),hero,{get fall(){return innerWidth>980?24:innerWidth>560?21:23},man:1});
+const fl=document.getElementById('floor');field(fl.firstElementChild,fl,{fall:80});
+}
+</script>
+
+<script>
+{ // Vanna margin model
+const $=i=>document.getElementById(i),C=1000,LT=1.05,lev=$('lev'),px=$('px'),usd=n=>'$'+Math.round(n).toLocaleString('en-US');let made=0;
+const draw=()=>{const L=+lev.value,p=+px.value/100,debt=C*(L-1),pos=C*L,val=pos*(1+p),full=pos*1.2,liq=debt?LT*debt/pos-1:-1,dead=debt>0&&val<=debt*LT+1e-6;
+  if(made!==L){const u=$('units');while(u.children.length>L)u.lastChild.remove();while(u.children.length<L)u.append(document.createElement('i'));made=L}
+  $('units').style.width=val/full*100+'%';$('line').style.display=debt?'':'none';const at=LT*debt/full*100;$('line').style.left=at+'%';$('line').classList.toggle('flip',at>62);$('strip').classList.toggle('dead',dead);
+  $('levo').textContent=L+'x';$('pxo').textContent=(p>0?'+':p<0?'−':'')+Math.abs(px.value)+'%';
+  $('vout').textContent=!debt?`No debt, so nothing to liquidate. The position is worth ${usd(val)}.`:dead?`Liquidated at −${(-liq*100).toFixed(1)}%. Lenders get their ${usd(debt)} back and ${usd(debt*(LT-1))} is left.`:`Health factor ${(val/(debt*LT)).toFixed(2)}. ${p===0?'The price can fall':'From the start, it can fall'} ${(-liq*100).toFixed(1)}% before liquidation.`};
+lev.oninput=px.oninput=draw;let tm;const drop=to=>{clearInterval(tm);tm=setInterval(()=>{const v=+px.value;if(v===to)return clearInterval(tm);px.value=v+Math.sign(to-v);draw()},28)};
+window.__vanna=()=>{let n=1;lev.value=1;px.value=0;draw();const t=setInterval(()=>{if(++n>4)return clearInterval(t);lev.value=n;draw()},230);lev.addEventListener('pointerdown',()=>clearInterval(t))};$('crash').onclick=()=>drop(Math.max(-60,+px.value-20));lev.addEventListener('pointerdown',()=>clearInterval(tm));px.addEventListener('pointerdown',()=>clearInterval(tm));draw();
+}
+</script>
+
+<script>
+{ // Merkle tree. Same rule as merkle_tree/src/lib.rs: hash leaves, sort each pair of hex strings, hash the joined text, carry an odd one up.
+const K=[],H0=[];{const fr=x=>(x-Math.floor(x))*2**32|0;for(let n=2;K.length<64;n++){let ok=1;for(let d=2;d*d<=n;d++)if(n%d===0)ok=0;if(ok){if(H0.length<8)H0.push(fr(Math.sqrt(n)));K.push(fr(Math.cbrt(n)))}}}
+function sha(str){const b=[...new TextEncoder().encode(str)],l=b.length*8;b.push(128);while(b.length%64!==56)b.push(0);for(let i=7;i>=0;i--)b.push(Math.floor(l/2**(8*i))&255);const H=[...H0],r=(x,n)=>x>>>n|x<<32-n,w=[];
+ for(let o=0;o<b.length;o+=64){for(let i=0;i<64;i++)w[i]=i<16?b[o+i*4]<<24|b[o+i*4+1]<<16|b[o+i*4+2]<<8|b[o+i*4+3]:(r(w[i-2],17)^r(w[i-2],19)^w[i-2]>>>10)+w[i-7]+(r(w[i-15],7)^r(w[i-15],18)^w[i-15]>>>3)+w[i-16]|0;
+  let [A,B,C,D,E,F,G,I]=H;for(let i=0;i<64;i++){const t=I+(r(E,6)^r(E,11)^r(E,25))+(E&F^~E&G)+K[i]+w[i]|0,u=(r(A,2)^r(A,13)^r(A,22))+(A&B^A&C^B&C)|0;I=G;G=F;F=E;E=D+t|0;D=C;C=B;B=A;A=t+u|0}
+  [A,B,C,D,E,F,G,I].forEach((v,i)=>H[i]=H[i]+v|0)}return H.map(v=>(v>>>0).toString(16).padStart(8,'0')).join('')}
+window.__sha=sha;
+const $=i=>document.getElementById(i),base=['Vanna','CodeZeros','SOLmate','VaultX','Kademlia','Merkle','Aptos'];let leaves=[...base],sel=2;
+const join=(a,b)=>sha(a<b?a+b:b+a),build=l=>{const t=[l.map(sha)];while(t.at(-1).length>1){const p=t.at(-1),n=[];for(let i=0;i<p.length;i+=2)n.push(i+1<p.length?join(p[i],p[i+1]):p[i]);t.push(n)}return t};
+const orig=build(base),X=[base.map((_,i)=>(i+.5)/7*100)];for(let l=1;l<orig.length;l++)X.push(orig[l].map((_,i)=>{const a=X[l-1][2*i],b=X[l-1][2*i+1];return b==null?a:(a+b)/2}));
+const Y=l=>93-l*86/(orig.length-1),tree=$('tree'),svg=tree.querySelector('svg');let paths=[],nodes=[];
+for(let l=0;l<orig.length;l++){nodes.push([]);orig[l].forEach((_,i)=>{if(l){for(const j of [2*i,2*i+1])if(X[l-1][j]!=null){const e=document.createElementNS('http://www.w3.org/2000/svg','path'),m=(Y(l)+Y(l-1))/2;e.setAttribute('d',`M${X[l-1][j]} ${Y(l-1)}V${m}H${X[l][i]}V${Y(l)}`);svg.append(e);paths.push([e,l-1,j])}}
+  const n=document.createElement(l?'span':'button');n.className='nd';n.style.left=X[l][i]+'%';n.style.top=Y(l)+'%';if(!l){n.type='button';n.onclick=()=>{sel=i;$('leaf').value=leaves[i];draw();pulse()}}tree.append(n);nodes[l].push(n)})}
+const draw=()=>{const t=build(leaves);let h=t[0][sel],used=0;const sib=new Set();for(let l=0,i=sel;l<t.length-1;l++,i>>=1){const s=t[l][i^1];if(s!=null){sib.add(l+','+(i^1));h=join(h,s);used++}}
+  nodes.forEach((r,l)=>r.forEach((n,i)=>{const chg=t[l][i]!==orig[l][i],on=sel>>l===i;n.className='nd'+(chg?' chg':on?' on':sib.has(l+','+i)?' sib':'');n.textContent=t[l][i].slice(0,6);if(!l){n.setAttribute('aria-label','Leaf '+leaves[i]);n.setAttribute('aria-pressed',on)}}));
+  paths.sort((a,b)=>(sel>>a[1]===a[2])-(sel>>b[1]===b[2])).forEach(([e,l,j])=>{e.classList.toggle('on',sel>>l===j);svg.append(e)});
+  $('leaves').replaceChildren(...leaves.map(v=>{const s=document.createElement('span');s.textContent=v.length>11?v.slice(0,10)+'…':v||'empty';return s}));
+  const root=t.at(-1)[0],b=document.createElement('b');b.textContent=root!==orig.at(-1)[0]?'The root changed, so proofs against the old root now fail:':`Proof ${h===root?'valid':'invalid'}: ${used} hashes prove “${leaves[sel]}” is one of the ${leaves.length} leaves under this root`;$('root').replaceChildren(b,root)};
+const pulse=()=>{if(!matchMedia('(prefers-reduced-motion:reduce)').matches)nodes.forEach((r,l)=>r[sel>>l].animate([{scale:1},{scale:1.28},{scale:1}],{duration:420,delay:l*130,easing:'cubic-bezier(.2,.8,.2,1)'}))};window.__pulse=pulse;$('leaf').value=leaves[sel];$('leaf').oninput=e=>{leaves[sel]=e.target.value;draw()};$('reset').onclick=()=>{leaves=[...base];$('leaf').value=leaves[sel];draw()};draw();
+}
+</script>
+
+<script>
+{ // SOLmate practice token
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches,coin=$('coin'),esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');let sup=5000,own=5000,rot=-24,rx=14;
+const face=(n,s,back)=>`<svg viewBox="0 0 200 200" style="transform:${back?'rotateY(180deg) ':''}translateZ(15px)"><circle cx="100" cy="100" r="100" fill="#fff"/><circle cx="100" cy="100" r="91" fill="#6ea3f7"/><path d="M100 9a91 91 0 0 1 64 155L36 36A91 91 0 0 1 100 9Z" fill="#8db7fb"/><circle cx="100" cy="100" r="66" fill="#fff"/><circle cx="100" cy="100" r="62" fill="#0f1c3a"/><defs><path id="rim${back?1:0}" d="M100 175.500a75.500 75.500 0 1 1 .1 0"/></defs><text font-family="Unbounded,sans-serif" font-weight="700" font-size="11.500" fill="#0f1c3a" text-anchor="middle" dominant-baseline="middle"><textPath href="#rim${back?1:0}" startOffset="50%">${esc(n)}</textPath></text><text x="100" y="102" text-anchor="middle" dominant-baseline="middle" font-family="Unbounded,sans-serif" font-weight="800" fill="#fff" font-size="${[60,60,46,36,29,24][s.length]}" letter-spacing="-1.500">${esc(s)}</text></svg>`;
+const paint=()=>{const n=$('tn').value.trim()||'Unnamed',s=($('ts').value.trim()||'?').toUpperCase();coin.innerHTML=Array.from({length:14},(_,i)=>`<i style="transform:translateZ(${-14+i*2.15}px)"></i>`).join('')+face(n,s)+face(n,s,1)};
+const nums=()=>{$('sup').textContent=sup.toLocaleString('en-US');$('own').textContent=own.toLocaleString('en-US')},say=t=>$('solmsg').textContent=t,pose=()=>coin.style.transform=`rotateX(${rx}deg) rotateY(${rot}deg)`;
+const spin=d=>{rot+=360*d;coin.style.transition='transform 1.100s cubic-bezier(.2,.8,.2,1)';pose()},sym=()=>($('ts').value.trim()||'tokens').toUpperCase();
+$('tn').oninput=$('ts').oninput=paint;
+$('mint').onclick=()=>{sup+=1000;own+=1000;nums();spin(1);say(`Minted 1,000 ${sym()} to your wallet.`)};
+$('burn').onclick=()=>{if(own<1000)return say('Not enough in your wallet to burn. Mint some first.');sup-=1000;own-=1000;nums();spin(-1);say(`Burned 1,000 ${sym()}. Supply went down.`)};
+$('air').onclick=()=>{if(own<1000)return say('Not enough in your wallet to airdrop. Mint some first.');own-=1000;nums();say(`Sent 1,000 ${sym()} to 20 wallets, 50 each. Supply stays the same.`);if(still)return;
+  for(let i=0;i<20;i++){const b=document.createElement('span');b.className='bit';$('stage').append(b);const a=i/20*6.283,r=240+Math.random()*320;b.animate([{transform:'scale(.4)',opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r*.8}px) scale(1)`,opacity:1,offset:.75},{transform:`translate(${Math.cos(a)*r*1.1}px,${Math.sin(a)*r*.8+90}px) scale(.8)`,opacity:0}],{duration:1500+Math.random()*500,easing:'cubic-bezier(.1,.7,.3,1)'}).onfinish=()=>b.remove()}};
+if(!still)$('sol').addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const b=$('stage').getBoundingClientRect(),turn=Math.round((rot+24)/360)*360;rot=turn+Math.max(-42,Math.min(42,(e.clientX-b.left-b.width/2)/9));rx=Math.max(-26,Math.min(26,-(e.clientY-b.top-b.height/2)/9));if(!coin.style.transition.startsWith('transform 1.1'))coin.style.transition='transform .25s ease-out';pose()});
+coin.addEventListener('transitionend',()=>coin.style.transition='transform .25s ease-out');
+window.__spin=()=>spin(2);paint();nums();
+}
+{ // VaultX request explorer; routes and fields from backend/src/main.rs
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let r='balance',c='holesky',job=0;const A='0x1a2b…9f04',B='0x7c3d…e1b8';
+const out={balance:()=>({balance:'1.250000000000000000',chain:c}),send:()=>({tx_hash:'0x5e8f…21ac',from:A,to:B,value:'0.100000000000000000',gas_used:'21000',status:'Success',chain:c,explorer_url:`https://${c}.etherscan.io/tx/0x5e8f…21ac`}),history:()=>({transactions:[{hash:'0x5e8f…21ac',from:A,to:B,value:'0.1',timestamp:'1744329600',chain:c}]})};
+const draw=go=>{document.querySelectorAll('#vx [data-r]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===r));document.querySelectorAll('#vx [data-c]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));const N=c==='holesky'?'Holesky':'Sepolia';
+  $('up').textContent=r==='history'?'Etherscan API':N;$('upd').textContent=r==='history'?`${N} transaction list`:`Infura RPC, chain ${c==='holesky'?17000:11155111}`;
+  const show=()=>$('res').textContent=JSON.stringify(out[r](),null,2);if(!go||still)return show();const type=()=>{const full=JSON.stringify(out[r](),null,2),t0=performance.now(),k=++job;const f=t=>{if(k!==job)return;const n=Math.ceil((t-t0)/450*full.length);$('res').textContent=full.slice(0,n);if(n<full.length)requestAnimationFrame(f)};requestAnimationFrame(f)};$('res').textContent=' ';
+  const f=$('flow'),v=getComputedStyle(f).gridTemplateColumns.split(' ').length<2,k=v?[{left:'41px',top:'8%'},{left:'41px',top:'92%'},{left:'41px',top:'8%'}]:[{left:'4%',top:'50%'},{left:'96%',top:'50%'},{left:'4%',top:'50%'}];
+  $('pk').getAnimations().forEach(a=>a.cancel());$('pk').animate(k.map(o=>({...o,opacity:1})),{duration:1100,easing:'ease-in-out'}).onfinish=type};window.__vx=()=>draw(1);
+$('vx').addEventListener('click',e=>{const b=e.target.closest('[data-r],[data-c]');if(!b)return;if(b.dataset.r)r=b.dataset.r;else c=b.dataset.c;draw(1)});draw();
+}
+{ // Skills
+const G={Languages:'Rust,TypeScript,JavaScript,Solidity,Move,Python,Java,SQL',Blockchain:'Solana,SPL Token,Metaplex,Stellar Soroban,Ethereum (EVM),Aptos,Smart contracts,DeFi,Web3,IPFS','Rust ecosystem':'Tokio,Cargo,Warp,Rocket,Serde,Libp2p,ethers-rs,Web3.rs,Criterion,Sled,WASM','Web and backend':'React.js,Next.js,Node.js,Vite,Django,FastAPI,REST APIs,WebSocket,MetaMask,Freighter','Databases and tools':'PostgreSQL,MySQL,Docker,Git,GitHub,VS Code,Agile',Fundamentals:'Data structures,Algorithms,Cryptography,Merkle trees,Distributed systems,Async programming'};
+const P={Vanna:'Rust,Solana,Stellar Soroban,Smart contracts,DeFi',CodeZeros:'Rust,Move,Tokio,Cargo,Smart contracts,Agile,Async programming',SOLmate:'TypeScript,Solana,SPL Token,Metaplex,Next.js,Web3','VaultX':'Rust,JavaScript,Solidity,Ethereum (EVM),IPFS,Tokio,Warp,Serde,ethers-rs,Web3.rs,React.js,Vite,REST APIs,MetaMask','Rust toolkit':'Rust,Tokio,Warp,Serde,Libp2p,ethers-rs,Web3.rs,Criterion,Sled,Cryptography,Merkle trees,Distributed systems','Aptos modules':'Move,Aptos,Smart contracts',Everything:Object.values(G).join()};
+document.getElementById('grps').innerHTML=Object.entries(G).map(([g,s])=>`<div class="grp"><span>${g}</span><ul>${s.split(',').map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+const pick=document.querySelector('#skills .pick');pick.innerHTML=Object.keys(P).map(k=>`<button type="button">${k}</button>`).join('');
+const set=k=>{const u=P[k].split(',');pick.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===k));document.querySelectorAll('.grp li').forEach(l=>l.classList.toggle('on',u.includes(l.textContent)))};
+pick.onclick=e=>{const b=e.target.closest('button');if(b)set(b.textContent)};set('VaultX');
+}
+</script>
+<style>
+/* Skyline: the next section arrives as a row of blocks that rise, then settle flat */
+.sky{position:relative;height:0;z-index:2;pointer-events:none}.sky i{position:absolute;bottom:-1px;transform-origin:bottom;transform:scaleY(0);will-change:transform}
+.wd{display:inline-block;transform-origin:50% 100%}h2,h3{perspective:700px}
+#about .big .wd{color:#a9bfe8;transition:color .35s}#about .big .wd.in{color:inherit}
+#cur{position:fixed;inset:0;width:100%;height:100%;z-index:50;pointer-events:none}html.cur,html.cur *{cursor:none!important}
+.btn{translate:var(--mx,0) var(--my,0)}#mail{text-decoration:none;border-bottom:3px solid}#mail i{display:inline-block;font-style:normal;will-change:transform}
+</style>
+<canvas id="cur" aria-hidden="true"></canvas>
+<script>
+{ // Motion. Every animation is skipped for people who ask for reduced motion, and nothing is hidden without script.
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const $=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],out='cubic-bezier(.16,1,.3,1)',back='cubic-bezier(.3,1.6,.5,1)';
+if(!still){
+const words=el=>{const t=el.textContent.trim().split(/\s+/);el.replaceChildren(...t.flatMap((w,i)=>{const s=document.createElement('span');s.className='wd';s.textContent=w;return i?[' ',s]:[s]}));return [...el.children]};
+const chars=el=>{const t=el.textContent;el.replaceChildren(...[...t].map(c=>{const i=document.createElement('i');i.textContent=c;return i}));return [...el.children]};
+// play(el, animations): hold the first frame until el scrolls into view, then run once
+const waiting=new Map(),eye=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting||e.boundingClientRect.top<0){const w=waiting.get(e.target);eye.unobserve(e.target);w.forEach(f=>f.play?f.play():f())}},{rootMargin:'0px 0px -12% 0px'});
+const play=(el,...a)=>{a=a.flat();a.forEach(x=>x.pause&&x.pause());waiting.set(el,[...(waiting.get(el)||[]),...a]);eye.observe(el)};
+const an=(el,k,o)=>el.animate(k,{duration:800,easing:out,fill:'backwards',...o});
+
+// Hero: letters land one by one, like blocks being set down
+const letters=$$('#top h1 span').flatMap(chars);
+letters.forEach((l,i)=>an(l,[{transform:'translateY(-130%) rotate(-14deg)',opacity:0},{transform:'translateY(0) rotate(0)',opacity:1}],{delay:120+i*65,duration:900,easing:'cubic-bezier(.25,1.35,.45,1)'}));
+$$('#top .say,#top .go p,#top .go .btn').forEach((e,i)=>an(e,[{clipPath:'inset(0 100% -10px 0)'},{clipPath:'inset(0 0 -10px 0)'}],{delay:750+i*130}));
+
+// Headings: each word is hinged at its foot and flips up
+$$('h2,h3').forEach(h=>play(h,words(h).map((w,i)=>an(w,[{transform:'rotateX(-100deg)',opacity:0},{transform:'rotateX(0)',opacity:1}],{delay:i*60,duration:850,easing:back}))));
+// Paragraphs and controls: wiped in from the left
+$$('.proj p,#work p,#vanna .top p,#about .facts p,#experience .job li,#experience .job p,#lead2 p,.gh').forEach(p=>{if(p.closest('#top')||p.id==='root')return;const i=[...p.parentNode.children].indexOf(p);play(p,an(p,[{clipPath:'inset(-4px 100% -4px 0)'},{clipPath:'inset(-4px 0 -4px 0)'}],{delay:80+i*70,duration:900}))});
+$$('.act,.pick').forEach(b=>play(b,[...b.children].map((c,i)=>an(c,[{transform:'translateY(34px) scale(.8)',opacity:0},{transform:'none',opacity:1}],{delay:i*55,duration:600,easing:back}))));
+
+// About: words fill in as you scroll through them
+const big=words($('#about .big'));
+// Vanna: blocks are borrowed one at a time
+play($('#strip'),()=>__vanna());$('#lev').value=1;$('#lev').dispatchEvent(new Event('input'));
+play($('#vanna .did'),$$('#vanna .did li').map((l,i)=>an(l,[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],{delay:i*140})));
+// SOLmate: the coin falls in spinning
+play($('#stage'),an($('#stage'),[{transform:'translateY(-70vh)'},{transform:'none'}],{duration:1200,easing:'cubic-bezier(.3,1.25,.5,1)'}),()=>__spin());
+// Merkle: hashes grow from leaves to root
+{const nd=$$('.nd'),tops=[...new Set(nd.map(n=>parseFloat(n.style.top)))].sort((a,b)=>b-a);
+play($('#tree'),nd.map((n,i)=>an(n,[{scale:0},{scale:1}],{delay:tops.indexOf(parseFloat(n.style.top))*330+(i%7)*45,duration:520,easing:back})),an($('#tree svg'),[{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0)'}],{duration:1300,delay:150,easing:'ease-in-out'}),()=>setTimeout(__pulse,1700))}
+play($('.more'),$$('.more li').map((l,i)=>an(l,[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],{delay:i*140})));
+// VaultX: stations slide in, then a request is sent
+play($('#flow'),$$('#flow>div').map((d,i)=>an(d,[{transform:`translateX(${-60-i*50}px)`,opacity:0},{transform:'none',opacity:1}],{delay:i*170})),()=>setTimeout(__vx,900));
+// Move: rows are pushed in from alternating sides
+$$('#mods li').forEach((l,i)=>{play(l,an(l,[{transform:`translateX(${i%2?14:-14}vw)`,opacity:0},{transform:'none',opacity:1}],{duration:900}));
+  l.addEventListener('pointerenter',e=>{const b=l.getBoundingClientRect();l.style.setProperty('--from',e.clientY<b.top+b.height/2?'top':'bottom')});l.addEventListener('pointerleave',e=>{const b=l.getBoundingClientRect();l.style.setProperty('--from',e.clientY<b.top+b.height/2?'top':'bottom')})});
+$('#move').style.overflowX='clip';
+// Experience: one block per month worked
+$$('.span').forEach(s=>play(s,[...s.children].map((b,i)=>an(b,[{transform:'translateY(-60px) rotate(90deg)',opacity:0},{transform:'none',opacity:1}],{delay:200+i*55,duration:520,easing:back}))));
+// Skills: words tumble in
+$$('.grp').forEach(g=>play(g,$$('li',g).map((l,i)=>an(l,[{transform:`translateY(40px) rotate(${i%2?9:-9}deg)`,opacity:0},{transform:'none',opacity:1}],{delay:i*45,duration:650,easing:back}))));
+// Results: numbers run to their value
+$$('#wins b').forEach((b,i)=>{const end=b.textContent,to=+end.match(/\d+/)[0],from=[1200,400,2009][i];play(b,()=>{const t0=performance.now(),f=t=>{const p=Math.min(1,(t-t0)/1300),v=Math.round(from+(to-from)*(1-(1-p)**4));b.textContent=end.replace(/\d+/,v);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})});
+const mail=chars($('#mail'));$('#mail').setAttribute('aria-label','rohitkyadav2312@gmail.com');play($('#mail'),mail.map((c,i)=>an(c,[{transform:'translateY(70%) rotate(20deg)',opacity:0},{transform:'none',opacity:1}],{delay:i*22,duration:600,easing:back})));
+
+// Skylines between sections
+const sky=[];const lay=()=>{for(const k of sky){const w=innerWidth,n=Math.max(7,Math.round(w/96)),H=parseFloat(getComputedStyle(k.prev).paddingBottom)*.9;if(k.n===n&&k.H===H)continue;k.n=n;k.H=H;k.el.innerHTML=Array.from({length:n},(_,i)=>`<i style="left:${i/n*100}%;width:calc(${100/n}% + 1px);height:${H}px;background:${k.c}"></i>`).join('');k.b=[...k.el.children]}};
+for(const id of ['vanna','sol','mk','vx','move','experience','skills','wins','contact']){const s=document.getElementById(id),prev=s.previousElementSibling.tagName==='STYLE'?s.previousElementSibling.previousElementSibling:s.previousElementSibling,el=document.createElement('div');el.className='sky';s.before(el);sky.push({el,prev,c:s.dataset.bar.split(',')[0],n:0})}
+lay();addEventListener('resize',lay);
+const row=$('#chains');let lastY=scrollY,lean=0,busy=false;
+const scroll=()=>{const h=innerHeight,y=scrollY;$('#bar').style.setProperty('--read',y/(document.documentElement.scrollHeight-h));
+  for(const k of sky){const p=1-k.el.getBoundingClientRect().top/h;if(p<-.1||p>1.1){if(k.on){k.b.forEach(b=>b.style.transform='scaleY(0)');k.on=0}continue}k.on=1;const e=Math.sin(Math.PI*Math.max(0,Math.min(1,p*1.08)));k.b.forEach((b,i)=>{const q=.5+.5*Math.sin(i*2.4+p*5.2+Math.sin(i*5.1)*2);b.style.transform=`scaleY(${e*(.12+.88*q)})`})}
+  const b=$('#about .big').getBoundingClientRect(),d=(h*.86-b.top)/(h*.42)*big.length;big.forEach((w,i)=>w.classList.toggle('in',i<d));
+  lean+=((y-lastY)*.22-lean)*.3;lastY=y};
+addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(()=>{busy=false;scroll()})}},{passive:true});scroll();
+(function sway(){lean*=.9;row.style.transform=Math.abs(lean)>.05?`skewX(${Math.max(-16,Math.min(16,-lean))}deg)`:'';setTimeout(()=>requestAnimationFrame(sway),Math.abs(lean)>.05?0:120)})();
+
+// Pointer: a cube on a chain that changes its behaviour in each section
+if(fine){
+const cv=$('#cur'),g=cv.getContext('2d'),root=document.documentElement;let W,H,dpr;const fit=()=>{dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr};fit();addEventListener('resize',fit);
+const m={x:-99,y:-99,vx:0,vy:0,on:false,down:0},R={a:.62,b:.78,va:0,vb:0},rope=Array.from({length:7},()=>({x:-99,y:-99}));let size=13,idle=0,sec=null,mode='chain',hot=null,text=false,box=null,bits=[],cells=new Map(),run=false,last=0,emit=0;
+const INK={cross:'#fff',coin:'#fff',peers:'#fff',spot:'#fff'},skills=$$('.grp li'),near=[letters,mail,skills,()=>$$('#units i')];
+const wake=()=>{if(!run){run=true;last=performance.now();requestAnimationFrame(tick)}};
+const look=t=>{if(!t||!t.closest)return;const s=t.closest('[data-cur]');if(s){sec=s;mode=s.dataset.cur}else if(!t.closest('#bar'))mode='chain';hot=t.closest('a,button,label');const f=t.closest('input');text=!!f&&f.type!=='range';if(f)hot=f.type==='range'?null:f};
+addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;if(!m.on){root.classList.add('cur');m.on=true;rope.forEach(r=>{r.x=e.clientX;r.y=e.clientY});m.x=e.clientX;m.y=e.clientY}
+  const dx=e.clientX-m.x,dy=e.clientY-m.y;m.vx+=dx;m.vy+=dy;m.x=e.clientX;m.y=e.clientY;R.vb+=dx*.0045;R.va-=dy*.0045;idle=0;emit+=Math.hypot(dx,dy);look(e.target);nudge();wake()},{passive:true});
+addEventListener('scroll',()=>{if(m.on){look(document.elementFromPoint(m.x,m.y));idle=0;wake()}},{passive:true});
+root.addEventListener('pointerleave',()=>{m.on=false;hot=null;m.x=m.y=-9999;nudge();wake()});
+addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;m.down=1;R.vb+=.35;for(let i=0;i<12;i++){const a=i/12*6.283+Math.random()*.4,v=3+Math.random()*5;bits.push({k:mode==='coin'?'coin':mode==='hash'?'hex':'sq',x:m.x,y:m.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,g:.22,r:Math.random()*6,s:5+Math.random()*7,t:1,d:.022,c:'0123456789abcdef'[Math.random()*16|0]})}wake()});
+addEventListener('pointerup',()=>{m.down=0});
+// Things near the pointer react: letters lift, skills swell, borrowed blocks stretch, buttons lean in
+let magnet=null;
+function nudge(){
+  const lift=(els,rad,fn)=>{for(const el of els){const b=el.__b;if(!b)continue;const x=b.x-scrollX,y=b.y-scrollY,d=Math.hypot(m.x-x,m.y-y),k=Math.exp(-d*d/(rad*rad));if(k>.02||el.__k){el.__k=k>.02;el.style.transform=k>.02?fn(k,m.x-x,m.y-y):''}}};
+  if(sec?.id==='top'||letters[0].__k||letters.some(l=>l.__k))lift(letters,150,(k,x,y)=>`translate(${-x*.1*k}px,${-34*k}px) rotate(${x*.06*k}deg)`);
+  lift(mail,90,(k,x)=>`translateY(${-20*k}px) rotate(${-x*.12*k}deg)`);lift(skills,130,k=>`scale(${1+.2*k})`);
+  skills.forEach(l=>{l.style.color=l.__k&&!l.classList.contains('on')?'#c9d6f6':''});
+  if(mode==='cross')$$('#units i').forEach(u=>{const b=u.getBoundingClientRect(),k=m.y>b.top-90&&m.y<b.bottom+90?Math.exp(-(((m.x-b.left-b.width/2)/150)**2)):0;u.style.scale=`1 ${1+.13*k}`});
+  if(sec?.id==='top'){const px=(m.x/W-.5),py=(m.y/H-.5);$('#me').style.translate=`${px*-22}px ${Math.max(0,py*14)}px`}
+  const b=hot?.closest('.btn');if(magnet&&magnet!==b){magnet.style.removeProperty('--mx');magnet.style.removeProperty('--my');magnet=null}
+  if(b){magnet=b;const r=b.getBoundingClientRect();b.style.setProperty('--mx',(m.x-r.left-r.width/2)*.16+'px');b.style.setProperty('--my',(m.y-r.top-r.height/2)*.2+'px')}}
+const measure=()=>[letters,mail,skills].flat().forEach(el=>{let x=el.offsetWidth/2,y=el.offsetHeight/2,n=el;while(n){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent}el.__b={x,y}});
+measure();document.fonts.ready.then(measure);addEventListener('resize',measure);addEventListener('load',measure);new ResizeObserver(measure).observe(document.body);
+
+const V=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]],F=[[0,1,2,3],[4,5,6,7],[0,1,5,4],[2,3,7,6],[1,2,6,5],[0,3,7,4]],N=[[0,0,-1],[0,0,1],[0,-1,0],[0,1,0],[1,0,0],[-1,0,0]];
+const shade={red:[[240,58,84],[217,32,58],[150,16,38]],white:[[255,255,255],[219,232,255],[141,183,251]]};
+const cube=(x,y,s,a,b,pal)=>{const ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b),rot=([X,Y,Z])=>{const x1=X*cb+Z*sb,z1=-X*sb+Z*cb;return [x1,Y*ca-z1*sa,Y*sa+z1*ca]},P=V.map(rot);
+  F.forEach((f,i)=>{const n=rot(N[i]);if(n[2]<=.01)return;const l=n[1]*-.75+n[0]*.35+n[2]*.3,c=l>.45?pal[0]:l>.05?pal[1]:pal[2];g.fillStyle=`rgb(${c})`;g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=1;g.beginPath();f.forEach((v,j)=>g[j?'lineTo':'moveTo'](x+P[v][0]*s,y+P[v][1]*s));g.closePath();g.fill();g.stroke()})};
+const coin=(x,y,s,a)=>{const w=Math.max(.12,Math.abs(Math.cos(a)));g.fillStyle='#fff';g.beginPath();g.ellipse(x,y,s*w,s,0,0,7);g.fill();g.fillStyle='#6ea3f7';g.beginPath();g.ellipse(x,y,s*w*.78,s*.78,0,0,7);g.fill();g.fillStyle='#0f1c3a';g.beginPath();g.ellipse(x,y,s*w*.45,s*.45,0,0,7);g.fill()};
+const bit=(k,o)=>bits.length<140&&bits.push({k,x:m.x,y:m.y,vx:0,vy:0,g:0,r:0,s:8,t:1,d:.02,...o});
+
+function tick(now){
+  const dt=Math.min(3,(now-last)/16.7);last=now;idle+=dt;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+  const ink=INK[mode]||'#0f1c3a',pal=mode==='coin'?shade.white:shade.red,rb=sec?.getBoundingClientRect();
+  R.a+=R.va*dt;R.b+=R.vb*dt;R.va*=.9**dt;R.vb*=.9**dt;R.a+=(.62-R.a)*.05*dt;const rest=Math.round((R.b-.78)/1.5708)*1.5708+.78;R.b+=(rest-R.b)*.06*dt; // tips back so three faces show
+  if(m.on){
+    // per-section layer under the cube
+    if(mode==='cross'&&rb){g.strokeStyle='rgba(255,255,255,.42)';g.lineWidth=1;g.setLineDash([5,6]);g.beginPath();g.moveTo(m.x,Math.max(60,rb.top));g.lineTo(m.x,Math.min(H,rb.bottom));g.moveTo(0,m.y);g.lineTo(W,m.y);g.stroke();g.setLineDash([]);
+      const s=$('#strip').getBoundingClientRect();if(m.y>s.top-20&&m.y<s.bottom+20&&m.x>s.left&&m.x<s.right){const v=(m.x-s.left)/s.width*1.2*+$('#lev').value*1000,t='$'+Math.round(v/10).toString().replace(/$/,'0').replace(/\B(?=(\d{3})+$)/g,',');g.font='600 14px Sora,sans-serif';const w=g.measureText(t).width+20,X=Math.min(m.x+20,W-w-8);g.fillStyle='#d9203a';g.fillRect(X,m.y-40,w,28);g.fillStyle='#fff';g.textBaseline='middle';g.fillText(t,X+10,m.y-25)}}
+    if(mode==='peers'){const ps=$$('#flow>div,#vx .pick button').map(e=>e.getBoundingClientRect()).map(b=>({x:b.left+b.width/2,y:b.top+b.height/2})).map(p=>({...p,d:Math.hypot(p.x-m.x,p.y-m.y)})).sort((a,b)=>a.d-b.d).slice(0,4);
+      ps.forEach((p,i)=>{const al=Math.max(0,1-p.d/620);g.strokeStyle=`rgba(141,183,251,${al*.8})`;g.lineWidth=1.5;g.beginPath();g.moveTo(m.x,m.y);g.lineTo(p.x,p.y);g.stroke();const q=(now/1100+i*.27)%1;g.fillStyle=`rgba(255,255,255,${al})`;g.fillRect(p.x+(m.x-p.x)*q-3,p.y+(m.y-p.y)*q-3,6,6)});idle=0}
+    if(mode==='grid'&&rb){const S=34,cx=Math.floor(m.x/S),cy=Math.floor((m.y-rb.top)/S);for(const [a,b,v] of [[0,0,1],[1,0,.45],[-1,0,.45],[0,1,.45],[0,-1,.45]]){const k=(cx+a)+','+(cy+b);cells.set(k,Math.max(cells.get(k)||0,v))}}
+    if(mode==='spot'){const p=g.createRadialGradient(m.x,m.y,0,m.x,m.y,230);p.addColorStop(0,'rgba(110,163,247,.30)');p.addColorStop(1,'rgba(110,163,247,0)');g.fillStyle=p;g.fillRect(m.x-230,m.y-230,460,460)}
+    const step={hash:16,coin:46,drop:34}[mode];if(step)while(emit>step){emit-=step;
+      if(mode==='hash')bit('hex',{vx:(Math.random()-.5)*1.6,vy:-.4+Math.random()*.8,g:.03,d:.016,s:13+Math.random()*4,c:'0123456789abcdef'[Math.random()*16|0]});
+      if(mode==='coin')bit('coin',{vx:(Math.random()-.5)*2,vy:-2.4,g:.17,d:.017,s:5+Math.random()*4,r:Math.random()*6});
+      if(mode==='drop')bit('sq',{vx:m.vx*.03+(Math.random()-.5)*1.5,vy:-1.5,g:.26,d:.014,s:7+Math.random()*7,r:Math.random()*2})}else emit=0;
+  }
+  if(cells.size&&rb){const S=34,top=(sec.id==='experience'?rb:$('#experience').getBoundingClientRect()).top;for(const [k,v] of cells){const [a,b]=k.split(',');g.fillStyle=`rgba(47,111,228,${v*.26})`;g.fillRect(+a*S+1.5,top+b*S+1.5,S-3,S-3);const n=v-.022*dt;n>0?cells.set(k,n):cells.delete(k)}}
+  // loose pieces
+  bits=bits.filter(b=>{b.vy+=b.g*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.r+=.12*dt;b.t-=b.d*dt;if(b.t<=0)return false;g.globalAlpha=Math.min(1,b.t*1.6);
+    if(b.k==='hex'){g.fillStyle=ink==='#fff'?'#fff':'#2f6fe4';g.font=`600 ${b.s}px "JetBrains Mono",monospace`;g.textAlign='center';g.textBaseline='middle';g.fillText(b.c,b.x,b.y);g.textAlign='left'}
+    else if(b.k==='coin')coin(b.x,b.y,b.s,b.r*2);
+    else{g.save();g.translate(b.x,b.y);g.rotate(b.r);g.fillStyle=mode==='coin'?'#fff':'#d9203a';g.fillRect(-b.s/2,-b.s/2,b.s,b.s);g.restore()}g.globalAlpha=1;return true});
+  if(m.on){
+    // chain: links follow at a fixed distance, then fold back into the cube when the pointer rests
+    const len=(mode==='chain'?17:0)*Math.max(0,1-Math.max(0,idle-14)/22)*(hot?0:1);let q=m;rope.forEach((r,i)=>{const dx=r.x-q.x,dy=r.y-q.y,d=Math.hypot(dx,dy)||1;if(d>len){const k=len/d,e=Math.min(1,.55*dt);r.x+=(q.x+dx*k-r.x)*e;r.y+=(q.y+dy*k-r.y)*e}q=r});
+    if(len>2){g.strokeStyle='#d9203a';g.lineWidth=2;g.beginPath();g.moveTo(m.x,m.y);rope.forEach(r=>g.lineTo(r.x,r.y));g.stroke();rope.forEach((r,i)=>{const s=10-i;g.save();g.translate(r.x,r.y);const p=i?rope[i-1]:m;g.rotate(Math.atan2(p.y-r.y,p.x-r.x));g.fillStyle='#d9203a';g.fillRect(-s/2,-s/2,s,s);g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=1;g.strokeRect(-s/2,-s/2,s,s);g.restore()})}
+    // frame that snaps round anything clickable
+    const t=hot&&!text?hot.getBoundingClientRect():null,to=t&&t.width?{x:t.left-7,y:t.top-7,w:t.width+14,h:t.height+14}:{x:m.x,y:m.y,w:0,h:0};box??={...to};for(const k in to)box[k]+=(to[k]-box[k])*Math.min(1,.28*dt);
+    if(box.w>6){const c=Math.min(14,box.w/2,box.h/2),{x,y,w,h}=box;g.strokeStyle=ink==='#fff'||sec?.id==='top'&&hot?.closest('#bar')?'#fff':'#d9203a';if(hot?.closest('#bar'))g.strokeStyle=getComputedStyle($('#bar')).color;g.lineWidth=3;g.beginPath();g.moveTo(x,y+c);g.lineTo(x,y);g.lineTo(x+c,y);g.moveTo(x+w-c,y);g.lineTo(x+w,y);g.lineTo(x+w,y+c);g.moveTo(x+w,y+h-c);g.lineTo(x+w,y+h);g.lineTo(x+w-c,y+h);g.moveTo(x+c,y+h);g.lineTo(x,y+h);g.lineTo(x,y+h-c);g.stroke()}
+    size+=((m.down?8:hot?6:mode==='spot'||mode==='cross'?9:12)-size)*Math.min(1,.25*dt);
+    if(text){g.fillStyle='#d9203a';g.fillRect(m.x-1.5,m.y-13,3,26);g.fillRect(m.x-6,m.y-14,12,3);g.fillRect(m.x-6,m.y+11,12,3)}
+    else if(mode==='coin'&&!hot)coin(m.x,m.y,size+4,R.b*1.4);else cube(m.x,m.y,size,R.a,R.b,pal);
+  }
+  m.vx*=.7;m.vy*=.7;
+  if(m.on||bits.length||cells.size){if(idle<90||bits.length||cells.size||m.down)return requestAnimationFrame(tick)}
+  run=false}
+}
+}
+}
+</script>
+
+</body>
+</html>
