@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <title>Rohit Yadav</title>
-<meta name="claude:search" content="Personal portfolio website of Rohit Yadav, a Rust and blockchain developer. Visitors read about his work and run small working demos: a leveraged margin account, a Merkle tree, a token mint and an API explorer. Bright sky blue, white, navy and red, with a cut-out portrait leaning on a moving field of 3D blocks, a custom cube cursor that changes in each section, and scroll animation throughout. Also a developer resume site or CV page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Rohit Yadav writes smart contracts and async backends in Rust for Solana, Stellar Soroban, Aptos and Ethereum. Based in Ahmedabad, India.">
 <link rel="preload" href="unbounded.woff2" as="font" type="font/woff2" crossorigin>
@@ -43,7 +42,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 </style>
 <nav id="bar" aria-label="Main">
   <a class="me" href="#top">Rohit Yadav</a>
-  <a href="#work">Projects</a><a class="opt" href="#experience">Experience</a><a class="opt" href="#skills">Skills</a><a href="#contact">Contact</a>
+  <a href="#work">Projects</a><a class="opt" href="#experience">Experience</a><a class="opt" href="#skills">Skills</a><a href="#contact">Contact</a><a class="opt" href="#quick" data-quick>Quick view</a>
 </nav>
 
 <style>
@@ -57,6 +56,8 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 #me img{display:block;width:100%;height:100%}@keyframes rise{from{transform:translateY(14%)}}
 #top .say{position:absolute;z-index:4;bottom:calc(var(--floor) + var(--ph)*.1);left:var(--gut);width:min(24vw,330px);font-size:clamp(15px,1.25vw,18px);line-height:1.55;font-weight:500}
 #top .go{position:absolute;z-index:4;bottom:calc(var(--floor) + var(--ph)*.1);left:calc(var(--cx) + var(--pw)*.72);right:var(--gut);display:grid;gap:18px;justify-items:start;font-size:clamp(15px,1.25vw,18px);line-height:1.55;font-weight:500}
+#clock{position:absolute;z-index:5;right:var(--gut);bottom:18px;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border:0;border-radius:4px;background:#fff;color:var(--navy);font-weight:600;font-size:15px}#clock i{width:18px;height:18px;border-radius:50%;background:#ffb02e}#top[data-sky=night] #clock i{background:none;box-shadow:inset 6px -3px 0 0 #2f6fe4}#top[data-sky=evening] #clock i{background:linear-gradient(#f27b5e 58%,transparent 0)}#top[data-sky=morning] #clock i{background:linear-gradient(#ffb02e 58%,transparent 0)}
+#top .qk{font-size:15px}@media(max-width:1280px),(max-height:820px){#top .qk,#top .go p{display:none}}#top[data-sky=night] :is(.say,.go){color:#fff}#top[data-sky=night] .btn:not(.w){background:var(--red);box-shadow:0 5px 0 #7d0f22}
 #top .go div{display:flex;flex-wrap:wrap;gap:14px}
 @media(max-width:980px){#top{--ph:min(56svh,84vw);--floor:20svh}#top .say,#top .go{display:none}#top h1{bottom:calc(var(--floor) + var(--ph)*.72 + var(--fs)*.68)}#top .role{bottom:calc(var(--floor) + var(--ph)*.73)}}
 @media(max-width:560px){#top{--ph:min(47svh,82vw);--cx:47%;--floor:22svh}
@@ -72,9 +73,10 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
   <div id="me"><img src="portrait.webp" width="1160" height="1412" alt="Rohit Yadav in glasses and a navy tee, smiling and leaning forward on a ledge"></div>
   <canvas id="blocks" aria-hidden="true"></canvas>
   <p class="say">Rust developer writing smart contracts for Solana, Stellar Soroban, Aptos and Ethereum.</p>
-  <div class="go"><p>Now building margin and credit contracts at Vanna Protocol.</p><div><a class="btn" href="#work">See projects</a><a class="btn w" href="#contact">Get in touch</a></div></div>
+  <div class="go"><p>Now building margin and credit contracts at Vanna Protocol.</p><div><a class="btn" href="#work">See projects</a><a class="btn w" href="#contact">Get in touch</a></div><a class="qk" href="#quick" data-quick>Short on time? Read the 30-second version</a></div>
+  <button id="clock" type="button" title="Change the sky"><i aria-hidden="true"></i><span></span></button>
 </header>
-<div id="lead2" data-bar="#fff,#0f1c3a"><p>Rust developer writing smart contracts for Solana, Stellar Soroban, Aptos and Ethereum. Now building margin and credit contracts at Vanna Protocol.</p><div><a class="btn" href="#work">See projects</a><a class="btn w" href="#contact">Get in touch</a></div></div>
+<div id="lead2" data-bar="#fff,#0f1c3a"><p>Rust developer writing smart contracts for Solana, Stellar Soroban, Aptos and Ethereum. Now building margin and credit contracts at Vanna Protocol.</p><div><a class="btn" href="#work">See projects</a><a class="btn w" href="#contact">Get in touch</a></div><p style="margin-top:16px;font-size:16px"><a href="#quick" data-quick>Short on time? Read the 30-second version</a></p></div>
 
 <style>
 #about{padding-top:clamp(76px,7vw,100px);padding-bottom:0}
@@ -177,11 +179,20 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;heigh
 @media(max-width:860px){#mk .hd,.more{grid-template-columns:minmax(0,1fr)}}@media(max-width:700px){.nd{width:40px;font-size:0}#leaves{font-size:13px;height:92px}#leaves span{writing-mode:vertical-rl;justify-self:center;text-align:left}}
 </style>
 <section class="proj" id="mk" data-cur="hash" data-bar="#fff,#0f1c3a"><div class="in">
-  <div class="hd"><h3>Rust Blockchain Toolkit: the Merkle tree</h3><div><p>A command-line tool that builds Merkle trees with SHA-256, SHA-512 or Blake2b, then creates and checks inclusion proofs. Below it runs in your browser with real SHA-256 and the same pairing rule as my Rust code.</p><p style="margin-top:12px">Pick a leaf to see its proof. Edit it, and every hash above it changes.</p></div></div>
+  <div class="hd"><h3>Rust Blockchain Toolkit: the Merkle tree</h3><div><p>A command-line tool that builds Merkle trees with SHA-256, SHA-512 or Blake2b, then creates and checks inclusion proofs. Below, the Rust code itself runs in your browser as WebAssembly.</p><p style="margin-top:12px">Pick a leaf to see its proof. Edit it, and every hash above it changes.</p></div></div>
   <div id="tree"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div><div id="leaves" aria-hidden="true"></div>
   <div class="lg"><span><i style="background:var(--deep)"></i>Path to the root</span><span><i style="background:var(--navy)"></i>Hashes the proof needs</span><span><i style="background:var(--red)"></i>Changed by your edit</span></div>
   <div class="act"><label for="leaf">Edit the selected leaf<input id="leaf" type="text" maxlength="40" autocomplete="off"></label><button class="btn w" id="reset" type="button">Restore leaves</button></div>
   <p id="root" aria-live="polite"></p>
+<style>
+#race{margin-top:52px;background:var(--navy);color:#fff;border-radius:6px;padding:clamp(20px,3vw,40px)}#race h4{margin:0;font:700 clamp(20px,2.3vw,30px)/1.15 var(--show);letter-spacing:-.03em}#race p{margin-top:10px}
+.lane{display:grid;grid-template-columns:110px minmax(0,1fr) 76px;gap:16px;align-items:center;margin-top:18px;font-weight:600;font-variant-numeric:tabular-nums}.lane div{height:34px;background:var(--navy2);border-radius:3px;overflow:hidden}.lane i{display:block;height:100%;width:0;background:#fff}.lane.r i{background:var(--red)}.lane output{text-align:right}
+#race .btn{margin-top:24px}#rres{min-height:1.7em}
+@media(max-width:600px){.lane{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.lane div{grid-column:1/-1;order:3}}
+</style>
+  <div id="race"><h4>Rust against JavaScript, on your device</h4><p>Both sides build the same tree of 256 leaves, 1,500 times over. The Rust side is my crate compiled to WebAssembly.</p>
+    <div class="lane r"><span>Rust</span><div><i id="r-rust"></i></div><output id="t-rust">0.00 s</output></div><div class="lane"><span>JavaScript</span><div><i id="r-js"></i></div><output id="t-js">0.00 s</output></div>
+    <p id="rres" aria-live="polite"></p><button class="btn w" id="rgo" type="button">Start the race</button></div>
   <ul class="more">
     <li><strong>Peer-to-peer file store</strong>Files are found through a libp2p Kademlia DHT, kept in Sled and served over a Warp HTTP API.</li>
     <li><strong>Serialization benchmarks</strong>Speed and payload size of bincode, serde_json and protobuf, measured with Criterion.</li>
@@ -227,6 +238,22 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;heigh
 </div></section>
 
 <style>
+#audit .two{align-items:start}#code{background:var(--navy);border-radius:6px;padding:14px 0;overflow-x:auto;color:#fff;transition:opacity .3s}#code.off{opacity:.55}
+#code button{display:block;width:100%;min-width:max-content;min-height:36px;padding:5px 20px;border:0;background:none;color:inherit;text-align:left;white-space:pre;font:14px/1.6 var(--code);font-variant-ligatures:none}
+@media(hover:hover){#code button:not(:disabled):hover{background:#24407e}}#code .hit,#code button.hit:hover{background:var(--red)}#code .no{opacity:.45;text-decoration:line-through}#code button:disabled{cursor:default}
+#vault{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:28px 0 16px;max-width:430px}#vault i{aspect-ratio:1;border-radius:2px;background:#fff;transition:transform .5s cubic-bezier(.5,-.3,.8,.6),background .15s,opacity .5s}#vault i.gone{background:var(--red);transform:translateY(46px) rotate(50deg) scale(.3);opacity:0}
+#left{font:700 clamp(30px,4.2vw,56px)/1.1 var(--show);letter-spacing:-.045em;font-variant-numeric:tabular-nums}#verdict{margin-top:22px;min-height:9.5em}#verdict strong{display:block;font-size:19px;margin-bottom:4px}
+@media(max-width:600px){#code button{font-size:13px;padding-inline:14px;min-height:44px}}
+</style>
+<section id="audit" class="skybg proj" data-cur="scope" data-bar="#6ea3f7,#0f1c3a"><div class="in two">
+  <div><h3>Find the bug before the vault is empty</h3>
+    <p>Four short contracts, one security bug in each. The money starts leaving when you start the clock. Click the line that lets the attacker in. A wrong line costs $200,000.</p>
+    <div id="vault" aria-hidden="true"></div><p id="left">$1,000,000</p><p id="round">Vault 1 of 4</p>
+    <div class="act"><button class="btn" id="go" type="button">Start the clock</button></div></div>
+  <div><div id="code" class="off" role="group" aria-label="Contract code, one button per line"></div><p id="verdict" aria-live="polite"></p></div>
+</div></section>
+
+<style>
 #experience .job{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px clamp(32px,6vw,96px);padding-block:36px;border-top:2px solid var(--navy)}#experience h2{margin-bottom:clamp(32px,5vw,64px)}
 #experience .job li{padding-left:22px;position:relative;margin-bottom:10px;max-width:62ch}#experience .job li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;background:var(--deep);border-radius:2px}
 .span{display:flex;gap:4px;margin-top:20px;flex-wrap:wrap;max-width:380px}.span i{width:14px;height:14px;border-radius:2px;background:var(--deep)}.now .span i:last-child{background:var(--red)}
@@ -264,6 +291,27 @@ footer{background:#fff;padding:18px var(--gut) 30px;font-size:15px}
   <li><b>Top 100</b>of more than 1,200 teams, and a semi-finalist, at Hack IIT-K, IIT Kanpur’s cybersecurity and blockchain hackathon.</li>
   <li><b>Top 50</b>teams chosen for the final round of the Odoo Hackathon.</li>
   <li><b>MIT 2025</b>Built VaultX, a cross-chain asset manager, for the MIT Bitcoin Expo.</li></ul></div></section>
+<style>
+#guest .in>p{font-size:18px;margin-top:20px}#gform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto;gap:14px;align-items:end;margin-top:32px}#gform label{display:grid;gap:6px;font-weight:600}#gform input{width:100%;height:48px;border:0;border-radius:4px;padding:0 14px;background:#fff;color:var(--navy);font-size:17px}
+#dig{margin-top:22px;min-height:5.4em}#dig code{display:block;overflow-wrap:anywhere;font-size:clamp(13px,1.5vw,18px)}#dig b{font-weight:600}
+#line2{display:flex;gap:46px;overflow-x:auto;scroll-snap-type:x mandatory;padding:46px var(--gut) 34px;margin:10px calc(var(--gut)*-1) 0;scroll-padding-inline:var(--gut);scrollbar-color:#fff transparent}
+.bk{position:relative;flex:none;width:min(270px,74vw);min-height:250px;background:#fff;color:var(--navy);padding:18px 20px;scroll-snap-align:start;display:flex;flex-direction:column;font-size:15px;line-height:1.5}
+.bk::before{content:"";position:absolute;left:0;bottom:100%;width:100%;height:20px;background:#dbe8ff;transform:skewX(-45deg);transform-origin:0 100%}.bk::after{content:"";position:absolute;left:100%;top:0;width:20px;height:100%;background:#8db7fb;transform:skewY(-45deg);transform-origin:0 0}
+.bk u{position:absolute;right:calc(100% - 1px);top:50%;width:47px;height:10px;background:var(--navy);z-index:-1}.bk b{font:700 21px/1.2 var(--show);letter-spacing:-.03em;margin-top:2px;overflow-wrap:anywhere}.bk .m{margin:8px 0 auto;overflow-wrap:anywhere}.bk code{font-size:13px;overflow-wrap:anywhere;margin-top:12px}.bk code i{font-style:normal;font-weight:800;color:var(--red)}
+#line2{isolation:isolate}#guest .mv{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px}#gshare{display:none}#gshare.on{display:contents}#valid{font-weight:600;margin-right:auto}
+.link{border:0;background:none;padding:10px 0;min-height:44px;text-decoration:underline;text-underline-offset:.22em;font-weight:600}
+@media(max-width:760px){#gform{grid-template-columns:minmax(0,1fr)}#gform .btn{justify-self:start}}
+</style>
+<section id="guest" class="redbg" data-cur="mine" data-bar="#d9203a,#fff"><div class="in">
+  <h2>Mine a block with your name on it</h2>
+  <p>Your browser hunts for a number that makes the block’s SHA-256 start with a run of zeros, the same idea Bitcoin uses. Rust does the hashing. When it finds one, your block locks onto the block before it.</p>
+  <form id="gform"><label for="gname">Your name<input id="gname" maxlength="24" autocomplete="off" required></label><label for="gmsg">A short message<input id="gmsg" maxlength="90" autocomplete="off"></label><button class="btn" id="gmine" type="submit">Mine my block</button></form>
+  <div id="dig" aria-live="off"></div>
+  <div id="line2" tabindex="0" role="list" aria-label="The chain, oldest block first"></div>
+  <div class="mv"><span id="valid"></span><span id="gshare"><button class="btn" id="gcopy" type="button">Copy my block</button><button class="link" id="gclear" type="button">Remove my blocks</button></span><button class="btn w" id="gprev" type="button">Previous</button><button class="btn w" id="gnext" type="button">Next</button></div>
+  <p class="note" id="gnote">Blocks you mine are saved in this browser only. To be considered for the chain everyone sees, copy your block and email it to rohitkyadav2312@gmail.com.</p>
+</div></section>
+
 <section id="contact" data-cur="chain" data-bar="#2f6fe4,#fff"><div class="in">
   <h2>Need someone who writes Rust and smart contracts? Write to me.</h2>
   <a id="mail" href="mailto:rohitkyadav2312@gmail.com">rohitkyadav2312@gmail.com</a>
@@ -271,15 +319,32 @@ footer{background:#fff;padding:18px var(--gut) 30px;font-size:15px}
   <div class="soc"><a href="https://github.com/R0hit-Yadav">GitHub</a><a href="https://leetcode.com/u/IND_ROHIT/">LeetCode</a><a href="https://x.com/RohitYadav2312">X</a><span style="padding-block:10px;font-weight:500">Ahmedabad, India</span></div>
   </div><div id="floor"><canvas aria-hidden="true"></canvas></div>
 </section>
-<footer>Rohit Yadav, 2026. Set in Unbounded, a typeface paid for on-chain by the Polkadot treasury.</footer>
+<footer>Rohit Yadav, 2026. Set in Unbounded, a typeface paid for on-chain by the Polkadot treasury. <button class="link" type="button" data-term style="font-size:inherit;margin-left:10px">Open the terminal, or press /</button></footer>
 
+<script>
+{ // The hero sky follows the visitor's own clock. Runs before the canvases start.
+const top=document.getElementById('top'),img=top.querySelector('#me img'),btn=document.getElementById('clock'),names=['morning','day','evening','night'],subs=[];
+const v=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+const P={ // sky from horizon to zenith, cloud shade and light, block faces, stars, bar colour once scrolled
+morning:{c:['#ffdcc9','#f3aeb0','#7c93e2','#3c5bc0'],k:['#dfa3b4','#fff0e6'],b:['#fff6f0','#ffffff','#f0b9b2','#cf8fa8','#8d6aa0'],s:0,bar:'#3c5bc0',img:'portrait.webp'},
+day:{c:['#e8f0ff','#99c2fc','#5491f2','#2b6be0'],k:['#bdd6fa','#ffffff'],b:['#d6e7ff','#ffffff','#b3cffa','#80a8ed','#668fdb'],s:0,bar:'#2f6fe4',img:'portrait.webp'},
+evening:{c:['#ffc487','#f27b5e','#8c3f7e','#33246c'],k:['#a8477a','#ffb389'],b:['#e59a86','#ffd2b0','#a9507c','#74346f','#3a2260'],s:.35,bar:'#33246c',img:'portrait-evening.webp'},
+night:{c:['#33529c','#1d3375','#0f1c4c','#070d2a'],k:['#16255a','#4a68ae'],b:['#27407f','#3d5ca8','#182a5e','#101d48','#070d2a'],s:1,bar:'#0f1c4c',img:'portrait.webp'}};
+const now=()=>{const h=new Date().getHours();return h<5||h>=20?'night':h<8?'morning':h<17?'day':'evening'};
+let cur=null,auto=true;
+const apply=n=>{cur=n;const p=P[n];top.dataset.sky=n;top.style.background=`linear-gradient(${p.c[3]},${p.c[2]} 42%,${p.c[1]} 74%,${p.c[0]})`;if(!img.src.endsWith('/'+p.img))img.src=p.img;const t=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}).toLowerCase();btn.lastElementChild.textContent=auto?`${t}, your sky now`:`${n[0].toUpperCase()+n.slice(1)} sky`;subs.forEach(f=>f(p));dispatchEvent(new Event('scroll'))};
+window.__sky={names,v,on:f=>{subs.push(f);f(P[cur])},get bar(){return P[cur].bar},set:n=>{auto=n==='auto';apply(auto?now():n);return auto?'The sky follows your clock again.':`It is now ${n}.`}};
+btn.onclick=()=>{const i=names.indexOf(cur);__sky.set(names[(i+1)%4])};apply(now());setInterval(()=>{if(auto)apply(now())},60000);
+}
+</script>
+<script src="engine.js"></script>
 <script>
 { // Shared: nav colour, scroll-linked type
 const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const bar=$('#bar'),zones=[...document.querySelectorAll('[data-bar]')],row=$('#chains div'),name=[...document.querySelectorAll('#top h1 span,#top .role span')],me=$('#me img');
 const paint=()=>{
   let z=zones[0];for(const s of zones){const b=s.getBoundingClientRect();if(b.height&&b.top<=30)z=s}
-  const [bg,ink]=z.dataset.bar.split(',');bar.style.background=z.id==='top'&&scrollY>z.offsetHeight*.45?'#2f6fe4':bg;bar.style.color=ink;
+  const [bg,ink]=z.dataset.bar.split(',');bar.style.background=z.id==='top'&&scrollY>z.offsetHeight*.45?__sky.bar:bg;bar.style.color=ink;
   if(still)return;
   const y=scrollY,h=innerHeight;
   if(y<h*1.2&&innerWidth>980){name[0].style.translate=`${-y*.35}px 0`;name[1].style.translate=`${y*.35}px 0`;name[2].style.translate=name[0].style.translate;name[3].style.translate=name[1].style.translate}
@@ -298,26 +363,27 @@ const cv=document.getElementById('sky'),gl=cv.getContext('webgl',{antialias:fals
 if(gl){
 const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
 const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'));
-gl.attachShader(p,sh(gl.FRAGMENT_SHADER,`precision highp float;uniform vec2 r,m;uniform float t;
+gl.attachShader(p,sh(gl.FRAGMENT_SHADER,`precision highp float;uniform vec2 r,m;uniform float t,s;uniform vec3 c0,c1,c2,c3,k0,k1;
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
 float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<6;i++){s+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return s;}
 void main(){vec2 u=gl_FragCoord.xy/r,q=vec2(u.x*r.x/r.y,u.y);
- vec3 c=mix(vec3(.91,.945,1.),vec3(.60,.76,.99),smoothstep(.12,.42,u.y));c=mix(c,vec3(.33,.57,.95),smoothstep(.38,.72,u.y));c=mix(c,vec3(.17,.42,.88),smoothstep(.7,1.05,u.y));
+ vec3 c=mix(c0,c1,smoothstep(.12,.42,u.y));c=mix(c,c2,smoothstep(.38,.72,u.y));c=mix(c,c3,smoothstep(.7,1.05,u.y));
+ vec2 sg=q*46.,si=floor(sg);float sr=h(si+7.);vec2 so=vec2(h(si+1.3),h(si+4.1))*.7+.15;c+=s*step(.86,sr)*smoothstep(.13,.0,length(fract(sg)-so))*(.55+.45*sin(t*2.2+sr*90.))*smoothstep(.3,.7,u.y);
  vec2 d=q-m;q+=d*.10*exp(-dot(d,d)*7.);
  vec2 w=q*vec2(1.5,2.5)+vec2(t*.018,0.);float f=fb(w+.9*fb(w*1.2+t*.012));
  float up=fb(w+vec2(.05,.09)+.9*fb((w+vec2(.05,.09))*1.2+t*.012));
  float band=smoothstep(.98,.42,u.y);float a=smoothstep(.50-.06*band,.80,f)*mix(.35,.95,band);
- vec3 k=mix(vec3(.74,.84,.98),vec3(1.),smoothstep(-.05,.09,f-up+.03));
- gl_FragColor=vec4(mix(c,k,a),1.);}`));
+ vec3 k=mix(k0,k1,smoothstep(-.05,.09,f-up+.03));
+ gl_FragColor=vec4(mix(c,k,a*mix(1.,.62,step(.9,s))),1.);}`));
 gl.linkProgram(p);gl.useProgram(p);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
 gl.enableVertexAttribArray(0);gl.bindAttribLocation(p,0,'a');gl.vertexAttribPointer(gl.getAttribLocation(p,'a'),2,gl.FLOAT,false,0,0);
-const U=k=>gl.getUniformLocation(p,k),ur=U('r'),um=U('m'),ut=U('t');let mx=-9,my=-9,on=true,last=0;
-const size=()=>{const b=cv.parentNode;cv.width=Math.max(2,b.clientWidth*.4|0);cv.height=Math.max(2,b.clientHeight*.4|0);gl.viewport(0,0,cv.width,cv.height);draw(last)};
+const U=k=>gl.getUniformLocation(p,k),ur=U('r'),um=U('m'),ut=U('t');let mx=-9,my=-9,on=true,last=0,q=.4;
+const size=()=>{const b=cv.parentNode;cv.width=Math.max(2,b.clientWidth*q|0);cv.height=Math.max(2,b.clientHeight*q|0);gl.viewport(0,0,cv.width,cv.height);draw(last)};
 const draw=t=>{gl.uniform2f(ur,cv.width,cv.height);gl.uniform2f(um,mx,my);gl.uniform1f(ut,t/1000+40);gl.drawArrays(gl.TRIANGLES,0,3)};
 cv.parentNode.addEventListener('pointermove',e=>{const b=cv.parentNode.getBoundingClientRect();mx=(e.clientX-b.left)/b.height;my=1-(e.clientY-b.top)/b.height});
 cv.parentNode.addEventListener('touchmove',e=>{const b=cv.parentNode.getBoundingClientRect(),f=e.touches[0];mx=(f.clientX-b.left)/b.height;my=1-(f.clientY-b.top)/b.height},{passive:true});
-size();addEventListener('resize',size);
+__sky.on(p=>{p.c.forEach((c,i)=>gl.uniform3fv(U('c'+i),__sky.v(c)));p.k.forEach((c,i)=>gl.uniform3fv(U('k'+i),__sky.v(c)));gl.uniform1f(U('s'),p.s);q=p.s>.5?.75:.4;size()});addEventListener('resize',size);
 const io=new IntersectionObserver(([e])=>{on=e.isIntersecting;if(on&&!still)requestAnimationFrame(loop)});
 const loop=t=>{if(!on)return;if(t-last>40){last=t;draw(t)}requestAnimationFrame(loop)};io.observe(cv);
 }}
@@ -334,11 +400,11 @@ function field(cv,host,o){
   layout(location=0)in vec3 v;layout(location=1)in vec3 n;layout(location=2)in vec4 i;uniform mat4 M;out vec3 N,W;out float R,H;out vec2 L;
   void main(){float y=mix(-6.,i.z,v.y);W=vec3(i.x+v.x*.94,y,i.y+v.z*.94);N=n;R=i.w;H=i.z;L=n.y>.5?v.xz:vec2(n.x!=0.?v.z:v.x,0.);gl_Position=M*vec4(W,1);}`));
   gl.attachShader(p,sh(gl.FRAGMENT_SHADER,`#version 300 es
-  precision highp float;in vec3 N,W;in float R,H;in vec2 L;uniform float man,fz;out vec4 c;
-  void main(){float d=H-W.y;vec3 top=mix(mix(vec3(.84,.905,1.),vec3(1.),smoothstep(-.55,.35,H)),vec3(.87,.14,.24),R),fr=mix(vec3(.70,.81,.98),vec3(.66,.07,.17),R),sd=mix(vec3(.50,.66,.93),vec3(.50,.04,.13),R);
+  precision highp float;in vec3 N,W;in float R,H;in vec2 L;uniform float man,fz,nt,tm;uniform vec3 b0,b1,b2,b3,b4;out vec4 c;
+  void main(){float d=H-W.y;vec3 top=mix(mix(b0,b1,smoothstep(-.55,.35,H)),vec3(.87,.14,.24),R),fr=mix(b2,vec3(.66,.07,.17),R),sd=mix(b3,vec3(.50,.04,.13),R);
   vec3 k;if(N.y>.5){k=top;vec2 e=smoothstep(.46,.5,abs(L));k=mix(k,vec3(1.),max(e.x,e.y)*.35*R);float s=man*exp(-pow(W.x/3.6,2.))*smoothstep(fz+3.2,fz+.2,W.z);k*=1.-s*vec3(.42,.34,.2);}
-  else{k=abs(N.x)>.5?sd:fr;k=mix(k,mix(vec3(.40,.56,.86),vec3(.36,.02,.10),R),smoothstep(0.,1.6,d)*.55);}
-  k=mix(k,vec3(1.),smoothstep(fz+9.,fz+15.,W.z)*(N.y>.5?.0:.4)*(1.-R*.6));c=vec4(k,1);}`));
+  else{k=abs(N.x)>.5?sd:fr;k=mix(k,mix(b4,vec3(.36,.02,.10),R),smoothstep(0.,1.6,d)*.55);}
+  k=mix(k,b1,smoothstep(fz+9.,fz+15.,W.z)*(N.y>.5?.0:.4)*(1.-R*.6));if(nt>.5){vec2 ce=floor(W.xz+.5);float rn=fract(sin(dot(ce,vec2(12.98,78.23)))*43758.5);k+=nt*step(.9,rn)*(1.-R)*(N.y>.5?1.:.35)*vec3(.35,.55,.95)*(.45+.4*sin(tm*1.3+rn*60.));k+=R*vec3(.16,.02,.04);}c=vec4(k,1);}`));
   gl.linkProgram(p);gl.useProgram(p);
   const g=[];for(const [n,a,b] of [[[0,1,0],[1,0,0],[0,0,1]],[[0,0,1],[1,0,0],[0,1,0]],[[1,0,0],[0,0,1],[0,1,0]],[[-1,0,0],[0,0,1],[0,1,0]]])for(const [s,t] of [[-1,-1],[1,-1],[1,1],[-1,-1],[1,1],[-1,1]]){const q=[0,1,2].map(j=>n[j]*.5+a[j]*s*.5+b[j]*t*.5);g.push(q[0],q[1]+.5,q[2],...n)}
   const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(g),gl.STATIC_DRAW);
@@ -347,6 +413,7 @@ function field(cv,host,o){
   gl.enable(gl.DEPTH_TEST);const U=k=>gl.getUniformLocation(p,k);
   // camera: fixed pitch; the far row is placed at o.fall% of the canvas height from the bottom
   const NZ=13,fz=-6;let nx=0,D,M,asp,tan,eye,F,Up,shift,on=false,t0=0,mouse=null,chain=[],step=0;
+  let cols=null;const uT=U('tm');const tint=p=>{cols=p;p.b.forEach((c,i)=>gl.uniform3fv(U('b'+i),__sky.v(c)));gl.uniform1f(U('nt'),p.s>.5?1:0);if(nx)frame(performance.now(),true)};
   const build=()=>{
     const w=host.clientWidth,h=host.clientHeight,dpr=Math.min(devicePixelRatio||1,2);cv.width=w*dpr;cv.height=h*dpr;gl.viewport(0,0,cv.width,cv.height);
     asp=w/h;const px=Math.max(34,Math.min(64,w/24)); // size in px of a far-row block
@@ -359,7 +426,7 @@ function field(cv,host,o){
     M=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++){let s=0;for(let k=0;k<4;k++)s+=P[k*4+r]*V[c*4+k];M[c*4+r]=s}
     const nn=Math.ceil(w/px/2)*2+5;if(nn!==nx){nx=nn;D=new Float32Array(nx*NZ*4);for(let z=0;z<NZ;z++)for(let x=0;x<nx;x++){const k=(z*nx+x)*4;D[k]=x-(nx-1)/2;D[k+1]=fz+z;D[k+2]=still?0:-5;D[k+3]=0}
       const c=Math.floor(nx*.5);chain=[];for(let i=0;i<9;i++)chain.push([c-7+Math.min(i,5),i<6?4:4+i-5])}
-    gl.uniformMatrix4fv(U('M'),false,M);gl.uniform1f(U('man'),o.man?1:0);gl.uniform1f(U('fz'),fz);
+    if(!cols)tint(o.pal);gl.uniformMatrix4fv(U('M'),false,M);gl.uniform1f(U('man'),o.man?1:0);gl.uniform1f(U('fz'),fz);
     frame(performance.now(),true)};
   const grow=()=>{const [x,z]=chain[chain.length-1],op=[[1,0],[-1,0],[0,1],[0,-1]].map(d=>[x+d[0],z+d[1]]).filter(([a,b])=>a>1&&a<nx-2&&b>1&&b<NZ-3&&!chain.some(c=>c[0]===a&&c[1]===b));chain.push(op.length?op[Math.random()*op.length|0]:[nx>>1,3]);if(chain.length>13)chain.shift()};
   const frame=(t,snap)=>{
@@ -372,13 +439,13 @@ function field(cv,host,o){
       const wait=!still&&age<2.4&&age<Math.hypot(X,z)*.045;if(wait&&!snap)continue;
       const e=still||snap&&age>2.4?1:.11;D[k+2]+=(h-D[k+2])*e;D[k+3]+=((ci>=0?1:0)-D[k+3])*(still?1:.16)}
     gl.bindBuffer(gl.ARRAY_BUFFER,ib);gl.bufferData(gl.ARRAY_BUFFER,D,gl.DYNAMIC_DRAW);
-    gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.drawArraysInstanced(gl.TRIANGLES,0,24,nx*NZ)};
+    gl.uniform1f(uT,t/1000%1000);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.drawArraysInstanced(gl.TRIANGLES,0,24,nx*NZ)};
   const hit=e=>{const b=host.getBoundingClientRect(),X=((e.clientX-b.left)/b.width*2-1)*tan*asp,Y=(1-(e.clientY-b.top)/b.height*2-shift)*tan,d=[X,F[1]+Up[1]*Y,F[2]+Up[2]*Y];if(d[1]>-.05)return null;const q=-eye[1]/d[1],z=eye[2]+d[2]*q;return z<fz-1.5||z>fz+NZ+1?null:[X*q,z]};
   host.addEventListener('pointermove',e=>{mouse=hit(e)});host.addEventListener('pointerleave',()=>mouse=null);
   host.addEventListener('touchmove',e=>{mouse=hit(e.touches[0])},{passive:true});for(const k of ['touchend','touchcancel'])host.addEventListener(k,()=>mouse=null);
   host.addEventListener('click',e=>{if(e.target.closest('a,button'))return;const m=hit(e);if(!m)return;const x=Math.round(m[0]+(nx-1)/2),z=Math.round(m[1]-fz);if(x>=0&&x<nx&&z>=0&&z<NZ){chain=chain.filter(c=>c[0]!==x||c[1]!==z);chain.push([x,z]);if(still)frame(0)}});
   const loop=t=>{if(!on)return;if(t-step>900){step=t;grow()}frame(t);requestAnimationFrame(loop)};
-  t0=performance.now();build();addEventListener('resize',build);
+  t0=performance.now();{const D0={b:['#d6e7ff','#ffffff','#b3cffa','#80a8ed','#668fdb'],s:0};o.pal=D0}build();addEventListener('resize',build);if(o.man)__sky.on(tint);
   const io=new IntersectionObserver(([e])=>{const was=on;on=e.isIntersecting&&!still;if(on&&!was){if(!o.man&&!o.seen){o.seen=1;t0=performance.now()}requestAnimationFrame(loop)}});io.observe(cv);
 }
 const hero=document.getElementById('top');field(document.getElementById('blocks'),hero,{get fall(){return innerWidth>980?24:innerWidth>560?21:23},man:1});
@@ -401,12 +468,7 @@ window.__vanna=()=>{let n=1;lev.value=1;px.value=0;draw();const t=setInterval(()
 
 <script>
 { // Merkle tree. Same rule as merkle_tree/src/lib.rs: hash leaves, sort each pair of hex strings, hash the joined text, carry an odd one up.
-const K=[],H0=[];{const fr=x=>(x-Math.floor(x))*2**32|0;for(let n=2;K.length<64;n++){let ok=1;for(let d=2;d*d<=n;d++)if(n%d===0)ok=0;if(ok){if(H0.length<8)H0.push(fr(Math.sqrt(n)));K.push(fr(Math.cbrt(n)))}}}
-function sha(str){const b=[...new TextEncoder().encode(str)],l=b.length*8;b.push(128);while(b.length%64!==56)b.push(0);for(let i=7;i>=0;i--)b.push(Math.floor(l/2**(8*i))&255);const H=[...H0],r=(x,n)=>x>>>n|x<<32-n,w=[];
- for(let o=0;o<b.length;o+=64){for(let i=0;i<64;i++)w[i]=i<16?b[o+i*4]<<24|b[o+i*4+1]<<16|b[o+i*4+2]<<8|b[o+i*4+3]:(r(w[i-2],17)^r(w[i-2],19)^w[i-2]>>>10)+w[i-7]+(r(w[i-15],7)^r(w[i-15],18)^w[i-15]>>>3)+w[i-16]|0;
-  let [A,B,C,D,E,F,G,I]=H;for(let i=0;i<64;i++){const t=I+(r(E,6)^r(E,11)^r(E,25))+(E&F^~E&G)+K[i]+w[i]|0,u=(r(A,2)^r(A,13)^r(A,22))+(A&B^A&C^B&C)|0;I=G;G=F;F=E;E=D+t|0;D=C;C=B;B=A;A=t+u|0}
-  [A,B,C,D,E,F,G,I].forEach((v,i)=>H[i]=H[i]+v|0)}return H.map(v=>(v>>>0).toString(16).padStart(8,'0')).join('')}
-window.__sha=sha;
+const sha=ENGINE.sha;
 const $=i=>document.getElementById(i),base=['Vanna','CodeZeros','SOLmate','VaultX','Kademlia','Merkle','Aptos'];let leaves=[...base],sel=2;
 const join=(a,b)=>sha(a<b?a+b:b+a),build=l=>{const t=[l.map(sha)];while(t.at(-1).length>1){const p=t.at(-1),n=[];for(let i=0;i<p.length;i+=2)n.push(i+1<p.length?join(p[i],p[i+1]):p[i]);t.push(n)}return t};
 const orig=build(base),X=[base.map((_,i)=>(i+.5)/7*100)];for(let l=1;l<orig.length;l++)X.push(orig[l].map((_,i)=>{const a=X[l-1][2*i],b=X[l-1][2*i+1];return b==null?a:(a+b)/2}));
@@ -417,7 +479,7 @@ const draw=()=>{const t=build(leaves);let h=t[0][sel],used=0;const sib=new Set()
   nodes.forEach((r,l)=>r.forEach((n,i)=>{const chg=t[l][i]!==orig[l][i],on=sel>>l===i;n.className='nd'+(chg?' chg':on?' on':sib.has(l+','+i)?' sib':'');n.textContent=t[l][i].slice(0,6);if(!l){n.setAttribute('aria-label','Leaf '+leaves[i]);n.setAttribute('aria-pressed',on)}}));
   paths.sort((a,b)=>(sel>>a[1]===a[2])-(sel>>b[1]===b[2])).forEach(([e,l,j])=>{e.classList.toggle('on',sel>>l===j);svg.append(e)});
   $('leaves').replaceChildren(...leaves.map(v=>{const s=document.createElement('span');s.textContent=v.length>11?v.slice(0,10)+'…':v||'empty';return s}));
-  const root=t.at(-1)[0],b=document.createElement('b');b.textContent=root!==orig.at(-1)[0]?'The root changed, so proofs against the old root now fail:':`Proof ${h===root?'valid':'invalid'}: ${used} hashes prove “${leaves[sel]}” is one of the ${leaves.length} leaves under this root`;$('root').replaceChildren(b,root)};
+  const root=t.at(-1)[0],b=document.createElement('b');b.textContent=root!==orig.at(-1)[0]?'The root changed, so proofs against the old root now fail:':`Proof ${h===root?'valid':'invalid'}: ${used} hashes prove “${leaves[sel]}” is one of the ${leaves.length} leaves under this root`;const by=document.createElement('b');by.style.cssText='font-weight:400;font-size:15px;margin-top:6px';$('root').replaceChildren(b,root,by);const seen=leaves.join('\n'),who=leaves[sel],at=sel;ENGINE.rust.then(R=>{if(seen!==leaves.join('\n')||at!==sel)return;by.textContent=R.root([...leaves])===root&&R.verify([...leaves],at,who)?'The Rust code running in this page reaches the same root and accepts this leaf’s proof.':'The Rust code disagrees with this drawing.'}).catch(()=>{})};
 const pulse=()=>{if(!matchMedia('(prefers-reduced-motion:reduce)').matches)nodes.forEach((r,l)=>r[sel>>l].animate([{scale:1},{scale:1.28},{scale:1}],{duration:420,delay:l*130,easing:'cubic-bezier(.2,.8,.2,1)'}))};window.__pulse=pulse;$('leaf').value=leaves[sel];$('leaf').oninput=e=>{leaves[sel]=e.target.value;draw()};$('reset').onclick=()=>{leaves=[...base];$('leaf').value=leaves[sel];draw()};draw();
 }
 </script>
@@ -456,6 +518,170 @@ document.getElementById('grps').innerHTML=Object.entries(G).map(([g,s])=>`<div c
 const pick=document.querySelector('#skills .pick');pick.innerHTML=Object.keys(P).map(k=>`<button type="button">${k}</button>`).join('');
 const set=k=>{const u=P[k].split(',');pick.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===k));document.querySelectorAll('.grp li').forEach(l=>l.classList.toggle('on',u.includes(l.textContent)))};
 pick.onclick=e=>{const b=e.target.closest('button');if(b)set(b.textContent)};set('VaultX');
+}
+</script>
+<style>
+.ov{position:fixed;inset:0;z-index:40;display:none}.ov.on{display:block}
+#qv{overflow-y:auto;background:var(--white);overscroll-behavior:contain}#qv .g{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);min-height:100%}
+#qv .ph{position:relative;background:linear-gradient(#2f6fe4,#a9c8fd);overflow:hidden;min-height:220px}#qv .ph img{position:absolute;bottom:0;left:50%;width:min(94%,430px);height:auto;translate:-46% 0}
+#qv .tx{padding:clamp(24px,3.6vw,52px) max(4vw,16px);align-self:center}#qv h2{font-size:clamp(28px,3.4vw,46px)}#qv dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px 24px;margin-top:clamp(18px,2.4vw,30px)}#qv dt{font-weight:600}#qv dd{max-width:60ch}#qv .act{margin-top:26px}
+#qv .x{position:fixed;z-index:3;top:14px;right:max(4vw,16px)}.cols{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}.cols i{position:absolute;top:0;height:100%}
+@media(max-width:760px){#qv .g{grid-template-columns:minmax(0,1fr)}#qv .ph{height:250px}#qv .ph img{width:184px}#qv dl{grid-template-columns:minmax(0,1fr);gap:2px}#qv dd{margin-bottom:12px}}
+#tm{top:auto;height:min(62vh,520px);background:#0a1430;color:#fff;font:15px/1.6 var(--code);box-shadow:0 -12px 0 rgb(15 28 58/.25)}#tm.on{display:flex;flex-direction:column}#tout{flex:1;overflow-y:auto;padding:20px var(--gut) 6px;white-space:pre-wrap;overflow-wrap:anywhere}#tout .c{color:#8db7fb}#tout .e{color:#ff8b9b}
+#tf{display:flex;gap:10px;align-items:center;padding:8px var(--gut) 18px}#tf label{color:#8db7fb;font-weight:700}#cmd{flex:1;height:44px;border:0;background:none;color:#fff;font:16px var(--code);outline:0;caret-color:var(--red)}#tf:focus-within{box-shadow:inset 0 2px 0 var(--sky)}
+#tm .x{border:0;background:none;color:#fff;font:600 15px Sora,sans-serif;min-height:44px;text-decoration:underline;text-underline-offset:.22em}
+</style>
+<div id="qv" class="ov" role="dialog" aria-modal="true" aria-labelledby="qvt" data-cur="chain" tabindex="-1"><button class="btn x" type="button" data-close>Close</button><div class="g">
+  <div class="ph"><img src="portrait.webp" alt="Rohit Yadav" width="1160" height="1412" loading="lazy"></div>
+  <div class="tx"><h2 id="qvt">Rohit Yadav in 30 seconds</h2>
+    <dl><dt>What I do</dt><dd>Smart contracts and async backends in Rust, working in blockchain since December 2024.</dd>
+      <dt>Now</dt><dd>Rust Developer at Vanna Protocol: margin accounts, borrowing and liquidation rules on Solana and Stellar Soroban.</dd>
+      <dt>Before</dt><dd>Rust Developer at CodeZeros for 21 months: Tokio services and Move smart contracts.</dd>
+      <dt>Strongest in</dt><dd>Rust, Solana, Stellar Soroban, Move, Solidity, Tokio, cryptography.</dd>
+      <dt>Look at</dt><dd><a href="https://github.com/R0hit-Yadav/Solana_Token">SOLmate</a>, a Solana token launcher. <a href="https://github.com/R0hit-Yadav/Web3_Rust_X_Blockchain">Rust Blockchain Toolkit</a>, a file store and Merkle trees. <a href="https://github.com/R0hit-Yadav/MIT_BITCOIN-2025">VaultX</a>, a multi-chain wallet dashboard.</dd>
+      <dt>Results</dt><dd>Top 100 of more than 1,200 teams at Hack IIT-K. Top 50 at the Odoo Hackathon.</dd>
+      <dt>Based in</dt><dd>Ahmedabad, India</dd></dl>
+    <div class="act"><a class="btn" href="mailto:rohitkyadav2312@gmail.com">rohitkyadav2312@gmail.com</a><button class="btn w" id="qcopy" type="button">Copy this summary</button><a class="btn w" href="https://www.linkedin.com/in/rohityadav2312/">LinkedIn</a></div></div></div></div>
+<div id="tm" class="ov" role="dialog" aria-label="Terminal" data-cur="term"><div id="tout" aria-live="polite" tabindex="0"></div><form id="tf"><label for="cmd">rohit $</label><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button class="x" type="button" data-close>Close</button></form></div>
+<script>
+{ // Rust against JavaScript: each side runs in its own worker and times itself
+const $=i=>document.getElementById(i),LAPS=1500;
+window.__race=()=>new Promise(end=>{const b=$('rgo');if(b.disabled)return end();b.disabled=true;b.textContent='Racing';$('rres').textContent='';const got={};let up=0;
+  const w=['rust','js'].map(lang=>{const k=new Worker('engine.js');$('r-'+lang).style.width=0;k.onerror=()=>stop('This browser would not start the race.');
+    k.onmessage=({data:d})=>{if(d.fail)return stop('This browser can’t run WebAssembly, so there is no race today.');if(d.ready){if(++up===2)w.forEach(x=>x.postMessage(1));return}
+      $('r-'+lang).style.width=d.done/LAPS*100+'%';$('t-'+lang).textContent=(d.ms/1000).toFixed(2)+' s';if(d.done===LAPS){got[lang]=d;if(got.rust&&got.js){const x=got.js.ms/got.rust.ms;stop(got.rust.root!==got.js.root?'The two roots differ, so this result doesn’t count.':x>=1.05?`Rust finished ${x.toFixed(1)} times faster. Both sides reached the same root.`:x<=.95?`JavaScript finished ${(1/x).toFixed(1)} times faster on this device. Both sides reached the same root.`:'A dead heat. Both sides reached the same root.')}}};
+    k.postMessage({job:'race',lang,n:256,laps:LAPS});return k});
+  const stop=t=>{w.forEach(x=>x.terminate());$('rres').textContent=t;b.disabled=false;b.textContent='Race again';end(t)}});
+$('rgo').onclick=()=>__race();
+}
+</script>
+<script>
+{ // Bug hunt
+const $=i=>document.getElementById(i),usd=n=>'$'+Math.round(n).toLocaleString('en-US'),FULL=1e6,SECS=30;
+// bug: the line numbers (from 0) that count as finding it
+const V=[
+{lang:'Solidity',bug:[2,4],code:`function withdraw() external {
+    uint256 amount = balances[msg.sender];
+    (bool ok, ) = msg.sender.call{value: amount}("");
+    require(ok, "Transfer failed");
+    balances[msg.sender] = 0;
+}`,name:'Reentrancy',why:'The money goes out before the balance is cleared. The receiving contract can call withdraw again from inside that transfer and be paid until the vault is empty.',fix:'Set the balance to zero first, then send.'},
+{lang:'Rust, Soroban',bug:[1],code:`pub fn withdraw(env: Env, owner: Address, to: Address, amount: i128) {
+    to.require_auth();
+    let balance = read_balance(&env, &owner);
+    assert!(amount > 0 && amount <= balance, "bad amount");
+    write_balance(&env, &owner, balance - amount);
+    token(&env).transfer(&env.current_contract_address(), &to, &amount);
+}`,name:'The wrong signature',why:'It asks the receiver to sign, not the owner. Anyone can name a rich account as owner, themselves as receiver, and approve their own theft.',fix:'Call owner.require_auth().'},
+{lang:'Rust, lending pool',bug:[3],code:`pub fn borrow(env: Env, user: Address, amount: i128) {
+    user.require_auth();
+    assert!(amount > 0, "bad amount");
+    let price = pool_spot_price(&env);
+    let collateral = read_collateral(&env, &user) * price / SCALE;
+    let debt = read_debt(&env, &user) + amount;
+    assert!(collateral * 100 >= debt * 110, "unhealthy");
+    write_debt(&env, &user, debt);
+    send_tokens(&env, &user, amount);
+}`,name:'A price anyone can move',why:'A pool’s spot price can be pushed up with one large swap. The attacker inflates their collateral, borrows against it, then lets the price fall back.',fix:'Read a time-averaged price or an independent oracle, and reject stale values.'},
+{lang:'Rust, shared vault',bug:[4],code:`pub fn deposit(env: Env, user: Address, amount: i128) {
+    user.require_auth();
+    assert!(amount > 0, "bad amount");
+    let (shares, assets) = read_pool(&env);
+    let minted = if shares == 0 { amount } else { amount * shares / assets };
+    take_tokens(&env, &user, amount);
+    mint_shares(&env, &user, minted);
+    write_pool(&env, shares + minted, assets_held(&env));
+}`,name:'Rounding to zero',why:'Integer division rounds down. If an attacker holds one share and donates a large sum to the pool, the next deposit mints zero shares and the attacker owns it.',fix:'Reject deposits that mint zero shares, and start the pool with shares nobody can redeem.'}];
+let r=0,money=FULL,saved=0,run=0,last=0;const box=$('vault');box.innerHTML='<i></i>'.repeat(50);const cells=[...box.children];
+const paint=()=>{$('left').textContent=usd(money);const n=Math.ceil(money/FULL*50);cells.forEach((c,i)=>c.classList.toggle('gone',i>=n))};
+const load=()=>{const v=V[r];money=FULL;paint();$('round').textContent=`Vault ${r+1} of 4, ${v.lang}`;$('code').classList.add('off');$('verdict').textContent='';
+  $('code').replaceChildren(...v.code.split('\n').map((l,i)=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.disabled=true;b.onclick=()=>guess(i,b);return b}))};
+const finish=won=>{cancelAnimationFrame(run);run=0;const v=V[r],bs=[...$('code').children];bs.forEach((b,i)=>{b.disabled=true;if(v.bug.includes(i))b.classList.add('hit')});if(!won)money=0;paint();saved+=money;
+  const h=document.createElement('strong');h.textContent=won?`${v.name}. You saved ${usd(money)}.`:`The vault is empty. It was this: ${v.name.toLowerCase()}.`;$('verdict').replaceChildren(h,`${v.why} The fix: ${v.fix[0].toLowerCase()+v.fix.slice(1)}`);
+  if(r===3){$('round').textContent=`All four done. You saved ${usd(saved)} of $4,000,000.`;$('go').textContent='Play again'}else $('go').textContent='Next vault';$('go').hidden=false;$('go').style.display=''};
+const tick=t=>{money-=FULL/SECS*Math.max(0,Math.min(.25,(t-last)/1000));last=t;if(money<=0){money=0;return finish(false)}paint();run=requestAnimationFrame(tick)};
+const guess=(i,b)=>{if(!run)return;if(V[r].bug.includes(i))return finish(true);b.classList.add('no');b.disabled=true;money=Math.max(0,money-2e5);if(!money)finish(false);else paint()};
+let ready=true;$('go').onclick=()=>{if(!ready){r=(r+1)%4;if(!r)saved=0;load()}ready=false;$('go').style.display='none';$('code').classList.remove('off');[...$('code').children].forEach(b=>b.disabled=/^[\s})]*$/.test(b.textContent));last=performance.now();run=requestAnimationFrame(tick)};
+load();
+}
+</script>
+<script>
+{ // Block mining. Header: height|previous hash|hash of name and message|time|nonce
+const $=i=>document.getElementById(i),{sha,rust}=ENGINE,KEY='rohit-chain-v1',still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// The chain everyone sees. To add an emailed block, append it here; it must point at the hash before it.
+const PUBLIC=[{h:0,prev:'0'.repeat(64),name:'Rohit',msg:'The first block. Mine yours on top of it.',time:1798221600000,z:6,nonce:21990860}];
+const body=(name,msg)=>sha(name+'\n'+msg),head=b=>`${b.h}|${b.prev}|${body(b.name,b.msg)}|${b.time}|`,hash=b=>sha(head(b)+b.nonce);
+const check=l=>l.every((b,i)=>b&&b.h===i&&b.z>=4&&b.prev===(i?hash(l[i-1]):'0'.repeat(64))&&hash(b).startsWith('0'.repeat(b.z)));
+let mine=[];try{const s=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(s)&&s.every(b=>b&&typeof b.name==='string'&&typeof b.msg==='string')&&check([...PUBLIC,...s]))mine=s}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(mine));return true}catch{return false}},row=$('line2');
+const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const card=b=>{const c=el('article',null,'bk');c.setAttribute('role','listitem');if(b.h)c.append(el('u'));const x=hash(b),code=el('code'),z=el('i',x.slice(0,b.z));code.append(z,x.slice(b.z,24)+'…');
+  c.append(el('span',b.h?`Block ${b.h}`:'Block 0, the genesis block'),el('b',b.name),el('p',b.msg,'m'),code,el('span',new Date(b.time).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+(b.h>=PUBLIC.length?', only on this device':'')));return c};
+const draw=()=>{const all=[...PUBLIC,...mine];row.replaceChildren(...all.map(card));$('valid').textContent=check(all)?`${all.length} ${all.length>1?'blocks':'block'}, every link checked`:'A block here was altered, so the chain is broken';$('gshare').classList.toggle('on',mine.length>0)};
+const step=d=>row.scrollBy({left:d*(row.firstElementChild.offsetWidth+46),behavior:still?'auto':'smooth'});$('gprev').onclick=()=>step(-1);$('gnext').onclick=()=>step(1);row.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}};
+let w=null;const n=x=>Math.round(x).toLocaleString('en-US');
+$('gform').onsubmit=async e=>{e.preventDefault();if(w){w.terminate();w=null;$('gmine').textContent='Mine my block';$('dig').textContent='Stopped.';return}
+  const name=$('gname').value.trim(),msg=$('gmsg').value.trim()||'I was here.';if(!name){$('dig').textContent='Add your name first.';return $('gname').focus()}
+  const all=[...PUBLIC,...mine],fast=await rust.then(()=>1,()=>0),b={h:all.length,prev:hash(all.at(-1)),name,msg,time:Date.now(),z:!fast?4:matchMedia('(pointer:coarse)').matches?5:6};
+  $('gmine').textContent='Stop mining';const top=el('b','Starting'),peek=el('code');$('dig').replaceChildren(top,peek);
+  w=new Worker('engine.js');w.onerror=()=>{w=null;$('gmine').textContent='Mine my block';$('dig').textContent='This browser would not start the miner. Try another browser.'};
+  w.onmessage=({data:d})=>{if(d.hit===undefined){top.textContent=`${n(d.tried)} tries, ${n(d.tried/d.ms*1000)} a second`;peek.textContent=d.peek;return}
+    w.terminate();w=null;$('gmine').textContent='Mine another';b.nonce=d.hit;mine.push(b);const kept=save();draw();
+    top.textContent=`Found after ${n(d.tried)} tries in ${(d.ms/1000).toFixed(1)} seconds, by ${d.by}. The number was ${n(d.hit)}.${kept?'':' This browser blocks saving, so the block goes when you close the page.'}`;peek.textContent=d.hash;
+    const c=row.lastElementChild;row.scrollTo({left:row.scrollWidth,behavior:still?'auto':'smooth'});
+    if(!still){c.animate([{transform:'translateY(-120vh) rotate(-8deg)'},{transform:'translateY(0) rotate(0)',offset:.6,easing:'ease-out'},{transform:'translateY(-26px) rotate(1.5deg)',offset:.76,easing:'ease-in'},{transform:'none'}],{duration:1150,easing:'cubic-bezier(.6,0,.9,.6)'});c.querySelector('u').animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:350,delay:1100,fill:'backwards'})}};
+  w.postMessage({job:'mine',head:head(b),zeros:b.z})};
+$('gcopy').onclick=async()=>{const b=mine.at(-1);try{await navigator.clipboard.writeText(JSON.stringify({...b,hash:hash(b)}));$('gcopy').textContent='Block copied'}catch{$('gcopy').textContent='Copying is blocked here'}setTimeout(()=>$('gcopy').textContent='Copy my block',2400)};
+$('gclear').onclick=()=>{mine=[];save();draw();$('dig').textContent='Your blocks were removed from this browser.'};
+window.__chain=()=>({n:PUBLIC.length+mine.length,ok:check([...PUBLIC,...mine])});draw();
+}
+</script>
+<script>
+{ // Quick view and terminal
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let open=null,back=null;
+const show=id=>{if(open===id)return;if(open)hide();open=id;back=document.activeElement;const o=$(id);o.classList.add('on');for(const e of document.body.children)if(e!==o&&e.id!=='cur')e.inert=true;document.documentElement.style.overflow='hidden';setTimeout(()=>dispatchEvent(new Event('scroll')),60);
+  if(id==='qv'){o.scrollTop=0;o.focus({preventScroll:true});if(!still){const c=document.createElement('div');c.className='cols';const n=Math.max(5,Math.round(innerWidth/150));c.innerHTML=Array.from({length:n},(_,i)=>`<i style="left:${i/n*100}%;width:calc(${100/n}% + 1px);background:${i%3?'#0f1c3a':'#d9203a'}"></i>`).join('');o.append(c);[...c.children].forEach((x,i)=>x.animate([{transform:'translateY(100%)'},{transform:'translateY(0)',offset:.42},{transform:'translateY(0)',offset:.5},{transform:'translateY(-101%)'}],{duration:1000,delay:i*38,fill:'both',easing:'cubic-bezier(.6,0,.3,1)'}));setTimeout(()=>c.remove(),1100+n*38);o.firstElementChild.nextElementSibling.animate([{opacity:0},{opacity:1}],{duration:1,delay:470,fill:'backwards'})}}
+  else{if(!still)o.animate([{transform:'translateY(100%)'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.16,1,.3,1)'});if(!$('tout').childElementCount)say('Hi. This is a small terminal for this page.\nType help to see what it can do.');$('cmd').focus()}};
+const hide=()=>{if(!open)return;$(open).classList.remove('on');for(const e of document.body.children)e.inert=false;document.documentElement.style.overflow='';if(open==='qv'&&location.hash==='#quick')try{history.replaceState(null,'',location.pathname+location.search)}catch{}open=null;dispatchEvent(new Event('scroll'));back?.focus?.({preventScroll:true})};
+document.addEventListener('click',e=>{if(e.target.closest('[data-close]'))hide();if(e.target.closest('[data-quick]')){e.preventDefault();show('qv')}if(e.target.closest('[data-term]'))show('tm')});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&open)hide();if(e.key==='/'&&!open&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)){e.preventDefault();show('tm')}});
+const route=()=>{if(location.hash==='#quick')show('qv')};addEventListener('hashchange',route);route();
+$('qcopy').onclick=async()=>{const t=$('qvt').textContent+'\n'+[...document.querySelectorAll('#qv dt')].map(d=>d.textContent+': '+d.nextElementSibling.textContent).join('\n')+'\nEmail: rohitkyadav2312@gmail.com\nGitHub: https://github.com/R0hit-Yadav\nLinkedIn: https://www.linkedin.com/in/rohityadav2312/';try{await navigator.clipboard.writeText(t);$('qcopy').textContent='Summary copied'}catch{$('qcopy').textContent='Copying is blocked here'}setTimeout(()=>$('qcopy').textContent='Copy this summary',2400)};
+
+const out=$('tout'),say=(t,c)=>{const d=document.createElement('div');d.textContent=t;if(c)d.className=c;out.append(d);out.scrollTop=out.scrollHeight};
+const go=id=>{hide();document.getElementById(id).scrollIntoView({behavior:still?'auto':'smooth'})},L=['Vanna','CodeZeros','SOLmate','VaultX','Kademlia','Merkle','Aptos'];
+const places={vanna:'vanna',solmate:'sol',toolkit:'mk',merkle:'mk',vaultx:'vx',aptos:'move',experience:'experience',skills:'skills',contact:'contact'};
+const C={
+help:()=>say((t=>innerWidth<620?t.replace(/^(\S.*?) {2,}/gm,'$1\n  '):t)(`whoami          who this is
+ls              list the projects
+open <project>  go to a project
+cargo run       build a Merkle root with my Rust code
+cargo test      check that code, here and now
+cargo bench     race Rust against JavaScript
+sha256 <text>   hash anything
+sky <time>      morning, day, evening, night or auto
+audit           find the bug before the vault is empty
+mine            put your name on the chain
+quick           the 30-second version
+hire rohit      you know what this does
+clear, exit`)),
+whoami:()=>say('Rohit Yadav, Rust developer in Ahmedabad, India.\nWrites smart contracts for Solana, Stellar Soroban, Aptos and Ethereum. Now at Vanna Protocol.'),
+ls:()=>say('vanna/  solmate/  toolkit/  vaultx/  aptos/'),
+open:a=>places[a]?go(places[a]):say(`No project called "${a||''}". Try ls.`,'e'),
+cargo:async a=>{let r;try{r=await ENGINE.rust}catch{return say('This browser can’t run WebAssembly, so the Rust code won’t start here.','e')}
+  if(a==='run'){say('     Running merkle_tree (WebAssembly)','c');return say(`leaves: ${L.join(', ')}\nroot:   ${r.root(L)}`)}
+  if(a==='test'){const T=[['rust_and_javascript_reach_the_same_root',r.root(L)===ENGINE.jsRoot(L)],['every_leaf_verifies',L.every((l,i)=>r.verify(L,i,l))],['a_forged_leaf_is_rejected',!L.some((_,i)=>r.verify(L,i,'forged'))],['editing_a_leaf_changes_the_root',r.root(L)!==r.root(['Vanno',...L.slice(1)])],['the_chain_on_this_page_is_valid',__chain().ok]],ok=T.filter(t=>t[1]).length;return say(`running ${T.length} tests\n${T.map(t=>`test ${t[0]} ... ${t[1]?'ok':'FAILED'}`).join('\n')}\n\ntest result: ${ok===T.length?'ok':'FAILED'}. ${ok} passed; ${T.length-ok} failed`)}
+  if(a==='bench'){say('Racing. Give it a few seconds.','c');return say(await __race()||'A race is already running.')}
+  say('Try cargo run, cargo test or cargo bench.','e')},
+sha256:(...a)=>a[0]?say(ENGINE.sha(a.join(' '))):say('Give me some text to hash, such as sha256 hello','e'),
+sky:a=>__sky.names.includes(a)||a==='auto'?say(__sky.set(a)):say('Choose morning, day, evening, night or auto.','e'),
+audit:()=>go('audit'),mine:()=>{go('guest');setTimeout(()=>document.getElementById('gname').focus({preventScroll:true}),900)},quick:()=>show('qv'),
+hire:a=>a==='rohit'?(say('Good choice. Taking you to the contact section.'),setTimeout(()=>go('contact'),900)):say('Usage: hire rohit','e'),
+sudo:()=>say('Nice try. You are already a guest with full access to everything public.'),
+clear:()=>out.replaceChildren(),exit:()=>hide()};
+const past=[];let at=0;
+$('tf').onsubmit=e=>{e.preventDefault();const t=$('cmd').value.trim();$('cmd').value='';if(!t)return;past.push(t);at=past.length;say('rohit $ '+t,'c');const [c,...a]=t.split(/\s+/),k=c.toLowerCase();if(Object.hasOwn(C,k))C[k](...(k==='sha256'?a:a.map(x=>x.toLowerCase().replace(/\/$/,''))));else say(`${c}: not a command here. Type help.`,'e')};
+$('cmd').onkeydown=e=>{if(e.key==='ArrowUp'&&at>0){e.preventDefault();$('cmd').value=past[--at]}else if(e.key==='ArrowDown'){e.preventDefault();at=Math.min(past.length,at+1);$('cmd').value=past[at]||''}};
 }
 </script>
 <style>
@@ -511,13 +737,18 @@ $('#move').style.overflowX='clip';
 $$('.span').forEach(s=>play(s,[...s.children].map((b,i)=>an(b,[{transform:'translateY(-60px) rotate(90deg)',opacity:0},{transform:'none',opacity:1}],{delay:200+i*55,duration:520,easing:back}))));
 // Skills: words tumble in
 $$('.grp').forEach(g=>play(g,$$('li',g).map((l,i)=>an(l,[{transform:`translateY(40px) rotate(${i%2?9:-9}deg)`,opacity:0},{transform:'none',opacity:1}],{delay:i*45,duration:650,easing:back}))));
+// Vault fills up, code lines slide in, chain rolls in
+play($('#vault'),$$('#vault i').map((b,i)=>an(b,[{transform:'translateY(-90px) rotate(60deg)',opacity:0},{transform:'none',opacity:1}],{delay:i*16,duration:480,easing:back})));
+play($('#code'),$$('#code button').map((b,i)=>an(b,[{transform:'translateX(70px)',opacity:0},{transform:'none',opacity:.55}],{delay:i*60,duration:600})));
+play($('#race'),an($('#race'),[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],{duration:900}));
+play($('#guest>.in>p'),an($('#guest>.in>p'),[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],{delay:200}));play($('#gform'),$$('#gform>*').map((c,i)=>an(c,[{transform:'translateY(40px)',opacity:0},{transform:'none',opacity:1}],{delay:i*90,duration:600,easing:back})));play($('#line2'),$$('.bk').map((c,i)=>an(c,[{transform:'translateX(60vw) rotate(12deg)'},{transform:'none'}],{delay:i*120,duration:1000})));
 // Results: numbers run to their value
 $$('#wins b').forEach((b,i)=>{const end=b.textContent,to=+end.match(/\d+/)[0],from=[1200,400,2009][i];play(b,()=>{const t0=performance.now(),f=t=>{const p=Math.min(1,(t-t0)/1300),v=Math.round(from+(to-from)*(1-(1-p)**4));b.textContent=end.replace(/\d+/,v);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})});
 const mail=chars($('#mail'));$('#mail').setAttribute('aria-label','rohitkyadav2312@gmail.com');play($('#mail'),mail.map((c,i)=>an(c,[{transform:'translateY(70%) rotate(20deg)',opacity:0},{transform:'none',opacity:1}],{delay:i*22,duration:600,easing:back})));
 
 // Skylines between sections
 const sky=[];const lay=()=>{for(const k of sky){const w=innerWidth,n=Math.max(7,Math.round(w/96)),H=parseFloat(getComputedStyle(k.prev).paddingBottom)*.9;if(k.n===n&&k.H===H)continue;k.n=n;k.H=H;k.el.innerHTML=Array.from({length:n},(_,i)=>`<i style="left:${i/n*100}%;width:calc(${100/n}% + 1px);height:${H}px;background:${k.c}"></i>`).join('');k.b=[...k.el.children]}};
-for(const id of ['vanna','sol','mk','vx','move','experience','skills','wins','contact']){const s=document.getElementById(id),prev=s.previousElementSibling.tagName==='STYLE'?s.previousElementSibling.previousElementSibling:s.previousElementSibling,el=document.createElement('div');el.className='sky';s.before(el);sky.push({el,prev,c:s.dataset.bar.split(',')[0],n:0})}
+for(const id of ['vanna','sol','mk','vx','move','audit','experience','skills','wins','guest','contact']){const s=document.getElementById(id),prev=s.previousElementSibling.tagName==='STYLE'?s.previousElementSibling.previousElementSibling:s.previousElementSibling,el=document.createElement('div');el.className='sky';s.before(el);sky.push({el,prev,c:s.dataset.bar.split(',')[0],n:0})}
 lay();addEventListener('resize',lay);
 const row=$('#chains');let lastY=scrollY,lean=0,busy=false;
 const scroll=()=>{const h=innerHeight,y=scrollY;$('#bar').style.setProperty('--read',y/(document.documentElement.scrollHeight-h));
@@ -531,7 +762,7 @@ addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(()=>{bu
 if(fine||touch){
 const cv=$('#cur'),g=cv.getContext('2d'),root=document.documentElement;let W,H,dpr;const fit=()=>{dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr};fit();addEventListener('resize',fit);
 const m={x:-99,y:-99,vx:0,vy:0,on:false,down:0},R={a:.62,b:.78,va:0,vb:0},rope=Array.from({length:7},()=>({x:-99,y:-99}));let size=13,idle=0,sec=null,mode='chain',hot=null,text=false,box=null,bits=[],cells=new Map(),run=false,last=0,emit=0;
-const INK={cross:'#fff',coin:'#fff',peers:'#fff',spot:'#fff'},skills=$$('.grp li'),near=[letters,mail,skills,()=>$$('#units i')];
+const INK={mine:'#fff',term:'#fff',cross:'#fff',coin:'#fff',peers:'#fff',spot:'#fff'},skills=$$('.grp li'),near=[letters,mail,skills,()=>$$('#units i')];
 const wake=()=>{if(!run){run=true;last=performance.now();requestAnimationFrame(tick)}};
 const look=t=>{if(!t||!t.closest)return;const s=t.closest('[data-cur]');if(s){sec=s;mode=s.dataset.cur}else if(!t.closest('#bar'))mode='chain';hot=t.closest('a,button,label');const f=t.closest('input');text=!!f&&f.type!=='range';if(f)hot=f.type==='range'?null:f};
 addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;if(!m.on){root.classList.add('cur');m.on=true;rope.forEach(r=>{r.x=e.clientX;r.y=e.clientY});m.x=e.clientX;m.y=e.clientY}
@@ -580,7 +811,7 @@ const bit=(k,o)=>bits.length<140&&bits.push({k,x:m.x,y:m.y,vx:0,vy:0,g:0,r:0,s:8
 
 function tick(now){
   const dt=Math.min(3,(now-last)/16.7);last=now;idle+=dt;if(touch&&m.on)glide(dt);g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
-  const ink=INK[mode]||'#0f1c3a',pal=mode==='coin'?shade.white:shade.red,rb=sec?.getBoundingClientRect();
+  const ink=INK[mode]||'#0f1c3a',pal=mode==='coin'||mode==='mine'?shade.white:shade.red,rb=sec?.getBoundingClientRect();
   R.a+=R.va*dt;R.b+=R.vb*dt;R.va*=.9**dt;R.vb*=.9**dt;R.a+=(.62-R.a)*.05*dt;const rest=Math.round((R.b-.78)/1.5708)*1.5708+.78;R.b+=(rest-R.b)*.06*dt; // tips back so three faces show
   if(m.on){
     // per-section layer under the cube
@@ -590,17 +821,18 @@ function tick(now){
       ps.forEach((p,i)=>{const al=Math.max(0,1-p.d/620);g.strokeStyle=`rgba(141,183,251,${al*.8})`;g.lineWidth=1.5;g.beginPath();g.moveTo(m.x,m.y);g.lineTo(p.x,p.y);g.stroke();const q=(now/1100+i*.27)%1;g.fillStyle=`rgba(255,255,255,${al})`;g.fillRect(p.x+(m.x-p.x)*q-3,p.y+(m.y-p.y)*q-3,6,6)});idle=0}
     if(mode==='grid'&&rb){const S=34,cx=Math.floor(m.x/S),cy=Math.floor((m.y-rb.top)/S);for(const [a,b,v] of [[0,0,1],[1,0,.45],[-1,0,.45],[0,1,.45],[0,-1,.45]]){const k=(cx+a)+','+(cy+b);cells.set(k,Math.max(cells.get(k)||0,v))}}
     if(mode==='spot'){const p=g.createRadialGradient(m.x,m.y,0,m.x,m.y,230);p.addColorStop(0,'rgba(110,163,247,.30)');p.addColorStop(1,'rgba(110,163,247,0)');g.fillStyle=p;g.fillRect(m.x-230,m.y-230,460,460)}
-    const step={hash:16,coin:46,drop:34}[mode];if(step)while(emit>step){emit-=step;
+    if(mode==='scope'&&(!touch||idle<50)){const q=30+Math.sin(now/260)*2;g.strokeStyle=m.x&&document.getElementById('code').contains(hot)?'#fff':'#d9203a';g.lineWidth=2.5;g.beginPath();g.arc(m.x,m.y,q,0,7);for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]]){g.moveTo(m.x+a*(q-9),m.y+b*(q-9));g.lineTo(m.x+a*(q+9),m.y+b*(q+9))}g.stroke();if(!touch)idle=0}
+    const step={hash:16,coin:46,drop:34,mine:30}[mode];if(step)while(emit>step){emit-=step;
       if(mode==='hash')bit('hex',{vx:(Math.random()-.5)*1.6,vy:-.4+Math.random()*.8,g:.03,d:.016,s:13+Math.random()*4,c:'0123456789abcdef'[Math.random()*16|0]});
       if(mode==='coin')bit('coin',{vx:(Math.random()-.5)*2,vy:-2.4,g:.17,d:.017,s:5+Math.random()*4,r:Math.random()*6});
-      if(mode==='drop')bit('sq',{vx:m.vx*.03+(Math.random()-.5)*1.5,vy:-1.5,g:.26,d:.014,s:7+Math.random()*7,r:Math.random()*2})}else emit=0;
+      if(mode==='drop'||mode==='mine')bit('sq',{vx:m.vx*.03+(Math.random()-.5)*1.5,vy:-1.5,g:.26,d:.014,s:7+Math.random()*7,r:Math.random()*2})}else emit=0;
   }
   if(cells.size&&rb){const S=34,top=(sec.id==='experience'?rb:$('#experience').getBoundingClientRect()).top;for(const [k,v] of cells){const [a,b]=k.split(',');g.fillStyle=`rgba(47,111,228,${v*.26})`;g.fillRect(+a*S+1.5,top+b*S+1.5,S-3,S-3);const n=v-.022*dt;n>0?cells.set(k,n):cells.delete(k)}}
   // loose pieces
   bits=bits.filter(b=>{b.vy+=b.g*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.r+=.12*dt;b.t-=b.d*dt;if(b.t<=0)return false;g.globalAlpha=Math.min(1,b.t*1.6);
     if(b.k==='hex'){g.fillStyle=ink==='#fff'?'#fff':'#2f6fe4';g.font=`600 ${b.s}px "JetBrains Mono",monospace`;g.textAlign='center';g.textBaseline='middle';g.fillText(b.c,b.x,b.y);g.textAlign='left'}
     else if(b.k==='coin')coin(b.x,b.y,b.s,b.r*2);
-    else{g.save();g.translate(b.x,b.y);g.rotate(b.r);g.fillStyle=mode==='coin'?'#fff':'#d9203a';g.fillRect(-b.s/2,-b.s/2,b.s,b.s);g.restore()}g.globalAlpha=1;return true});
+    else{g.save();g.translate(b.x,b.y);g.rotate(b.r);g.fillStyle=mode==='coin'||mode==='mine'?'#fff':'#d9203a';g.fillRect(-b.s/2,-b.s/2,b.s,b.s);g.restore()}g.globalAlpha=1;return true});
   if(m.on){
     // chain: links follow at a fixed distance, then fold back into the cube when the pointer rests
     const len=(mode==='chain'?17:0)*Math.max(0,1-Math.max(0,idle-14)/22)*(hot?0:1);let q=m;rope.forEach((r,i)=>{const dx=r.x-q.x,dy=r.y-q.y,d=Math.hypot(dx,dy)||1;if(d>len){const k=len/d,e=Math.min(1,.55*dt);r.x+=(q.x+dx*k-r.x)*e;r.y+=(q.y+dy*k-r.y)*e}q=r});
@@ -608,7 +840,7 @@ function tick(now){
     // frame that snaps round anything clickable
     const t=hot&&!text?hot.getBoundingClientRect():null,to=t&&t.width?{x:t.left-7,y:t.top-7,w:t.width+14,h:t.height+14}:{x:m.x,y:m.y,w:0,h:0};box??={...to};for(const k in to)box[k]+=(to[k]-box[k])*Math.min(1,.28*dt);
     if(box.w>6){const c=Math.min(14,box.w/2,box.h/2),{x,y,w,h}=box;g.strokeStyle=ink==='#fff'||sec?.id==='top'&&hot?.closest('#bar')?'#fff':'#d9203a';if(hot?.closest('#bar'))g.strokeStyle=getComputedStyle($('#bar')).color;g.lineWidth=3;g.beginPath();g.moveTo(x,y+c);g.lineTo(x,y);g.lineTo(x+c,y);g.moveTo(x+w-c,y);g.lineTo(x+w,y);g.lineTo(x+w,y+c);g.moveTo(x+w,y+h-c);g.lineTo(x+w,y+h);g.lineTo(x+w-c,y+h);g.moveTo(x+c,y+h);g.lineTo(x,y+h);g.lineTo(x,y+h-c);g.stroke()}
-    size+=((m.down?8:hot?6:mode==='spot'||mode==='cross'?9:12)-size)*Math.min(1,.25*dt);
+    size+=((m.down?7:hot?4:mode==='spot'||mode==='cross'||mode==='scope'?9:12)-size)*Math.min(1,.25*dt);
     if(text){g.fillStyle='#d9203a';g.fillRect(m.x-1.5,m.y-13,3,26);g.fillRect(m.x-6,m.y-14,12,3);g.fillRect(m.x-6,m.y+11,12,3)}
     else if(mode==='coin'&&!hot)coin(m.x,m.y,size+4,R.b*1.4);else cube(m.x,m.y,size,R.a,R.b,pal);
   }
